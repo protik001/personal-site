@@ -24,6 +24,8 @@ const REDIRECTS = {
   '/blog/payments-at-scale-lessons-from-grab': '/ideas/payments-at-scale-lessons-from-grab',
   '/blog/marketplace-lessons-from-ola': '/ideas/marketplace-lessons-from-ola',
   '/sitemap.xml': '/sitemap.website.xml',
+  // From the pre-May 2026 site; still in the search index Claude's web search uses (Sep 2026)
+  '/about-me': '/about',
 };
 
 const CLEAN_ROBOTS_TXT = `# robots.txt for protik.info
