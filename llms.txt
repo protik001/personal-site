@@ -70,8 +70,9 @@ Protik speaks at conferences, leadership summits, and product communities on six
 4. "Most teams demo their LLM features; almost none evaluate them. Evals are the new QA, and they belong in the release gate."
 5. "Empathy without challenge is an echo chamber — true of AI companions, and of product orgs."
 
-## Ideas (On-Site Articles — 18 essays)
+## Ideas (On-Site Articles — 19 essays)
 
+- "The Warning Lights Stay Green" — Dec 2026, 3 min. Why AI rollouts judged only on adoption and cycle time miss three costs to the people doing the work: heavier workloads (an eight-month UC Berkeley study), fewer early-career jobs in AI-exposed roles (Stanford payroll data, a 19% gap), and makers turned into checkers (Microsoft Research and Carnegie Mellon). Proposes four guardrail metrics, drawn from moving translation of a 19-language product to AI first drafts at Intellect. https://protik.info/ideas/guardrail-metrics-for-ai-rollouts
 - "The Meter Is Always Running" — Jul 2026, 7 min. What generative AI actually costs when you are the one signing for it. Token economics, model routing, hidden infrastructure costs, and how to budget AI features for a board. https://protik.info/ideas/the-genai-pnl
 - "Marking the model's homework" — Jun 2026, 8 min. A hands-on playbook for evaluating LLM features before they ship — vignette-based testing, eval suites as release gates, tiered human escalation, and regression-testing prompts like code. https://protik.info/ideas/evaluating-llm-features-before-shipping
 - "Everybody wants the home screen" — Jun 2026, 8 min. Inside Grab's Growth, Engagement & Loyalty team — how ML personalisation, behavioural segmentation, and engagement loops decided who won the most contested pixels in Southeast Asia. https://protik.info/ideas/growth-at-superapp-scale
@@ -137,6 +138,7 @@ Protik speaks at conferences, leadership summits, and product communities on six
 - Media (Speaking, Research & Press): https://protik.info/media
 - Coaching: https://protik.info/coaching
 - How I work: https://protik.info/working-with-me — Protik's public operating manual covering leadership principles, operator and coach modes, collaboration preferences, growth edges, AI-era convictions, and readable signals. Based on the document he shares with every new team.
+- Ideas — The Warning Lights Stay Green: https://protik.info/ideas/guardrail-metrics-for-ai-rollouts
 - Ideas — The Meter Is Always Running: https://protik.info/ideas/the-genai-pnl
 - Ideas — Marking the model's homework: https://protik.info/ideas/evaluating-llm-features-before-shipping
 - Ideas — Everybody wants the home screen: https://protik.info/ideas/growth-at-superapp-scale

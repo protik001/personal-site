@@ -5,8 +5,17 @@
   <link href="https://protik.info/feed.xml" rel="self"/>
   <link href="https://protik.info/"/>
   <id>https://protik.info/</id>
-  <updated>2026-10-30T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Protik Roychowdhury</name></author>
+  <entry>
+    <title>The warning lights stay green</title>
+    <link href="https://protik.info/ideas/guardrail-metrics-for-ai-rollouts"/>
+    <id>https://protik.info/ideas/guardrail-metrics-for-ai-rollouts</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>AI rollouts get judged on adoption and cycle time, which miss what the change costs the people doing the work. Four guardrail metrics that would catch it.</summary>
+    <author><name>Protik Roychowdhury</name></author>
+  </entry>
   <entry>
     <title>The meter is always running</title>
     <link href="https://protik.info/ideas/the-genai-pnl"/>

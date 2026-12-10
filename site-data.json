@@ -180,6 +180,33 @@
   },
   "essays": [
     {
+      "slug": "guardrail-metrics-for-ai-rollouts",
+      "title": "The warning lights stay green",
+      "rowTitle": "The warning lights stay green",
+      "headline": "The Warning Lights Stay Green: Guardrail Metrics for AI Rollouts",
+      "pillar": "Product Leadership",
+      "pillarColor": "leadership",
+      "pillarLabel": "Leadership",
+      "readTime": "3 min",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "description": "AI rollouts get judged on adoption and cycle time, which miss what the change costs the people doing the work. Four guardrail metrics that would catch it.",
+      "llmsTitle": "The Warning Lights Stay Green",
+      "llmsDesc": "Why AI rollouts judged only on adoption and cycle time miss three costs to the people doing the work: heavier workloads (an eight-month UC Berkeley study), fewer early-career jobs in AI-exposed roles (Stanford payroll data, a 19% gap), and makers turned into checkers (Microsoft Research and Carnegie Mellon). Proposes four guardrail metrics, drawn from moving translation of a 19-language product to AI first drafts at Intellect.",
+      "keywords": [
+        "AI Rollout",
+        "Guardrail Metrics",
+        "AI Adoption",
+        "Product Leadership",
+        "Work Intensification",
+        "Early-Career Talent",
+        "Human Review",
+        "Employee Wellbeing",
+        "Team Design",
+        "Change Management"
+      ]
+    },
+    {
       "slug": "why-product-managers-get-stuck",
       "title": "The same conversations",
       "rowTitle": "The same conversations",
@@ -602,7 +629,7 @@
   "pages": [
     {
       "path": "/",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-10",
       "changefreq": "monthly",
       "priority": "1.0",
       "title": "Home"
@@ -616,7 +643,7 @@
     },
     {
       "path": "/ideas",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-10",
       "changefreq": "weekly",
       "priority": "0.8",
       "title": "Ideas"
