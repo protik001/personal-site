@@ -17,7 +17,7 @@ const fs = require('fs');
 
 const data = JSON.parse(fs.readFileSync('site-data.json', 'utf8'));
 const SITE = data.site.url;
-const MAIN_PAGES = ['index.html', 'about.html', 'media.html', 'coaching.html', 'contact.html', 'working-with-me.html', 'ideas.html', 'press.html'];
+const MAIN_PAGES = ['index.html', 'about.html', 'speaking.html', 'media.html', 'coaching.html', 'contact.html', 'working-with-me.html', 'ideas.html', 'press.html'];
 const ALL_PAGES = [
   ...MAIN_PAGES, '404.html',
   ...fs.readdirSync('ideas').filter(f => f.endsWith('.html')).sort().map(f => 'ideas/' + f),
@@ -109,6 +109,7 @@ const fillZone = (src, name, body, file) => {
   const NAV_ACTIVE = {
     'about.html': '/about',
     'ideas.html': '/ideas',
+    'speaking.html': '/speaking',
     'media.html': '/media',
     'coaching.html': '/coaching',
     'working-with-me.html': '/working-with-me',

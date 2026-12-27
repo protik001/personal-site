@@ -2,7 +2,7 @@
  * Cloudflare Worker for protik.info
  *
  * 0. Forces https and the apex host (http:// and www. → https://protik.info)
- * 1. 301-redirects legacy URLs (/speaking, /publications, /blog, /sitemap.xml), in the same
+ * 1. 301-redirects legacy URLs (/publications, /blog, /sitemap.xml), in the same
  *    single hop as 0, trailing slash ignored, query string kept
  * 2. Serves a clean robots.txt (bypasses Cloudflare's managed injection)
  * 3. Returns markdown when agents send Accept: text/markdown (HTML pages only; llms.txt and
@@ -18,7 +18,6 @@
 
 // Legacy URL → canonical URL (301)
 const REDIRECTS = {
-  '/speaking': '/media',
   '/publications': '/media',
   '/blog': '/ideas',
   '/blog/payments-at-scale-lessons-from-grab': '/ideas/payments-at-scale-lessons-from-grab',
@@ -276,7 +275,8 @@ async function handleMarkdownRequest(url, env) {
   parts.push('- [Home](https://protik.info/)');
   parts.push('- [About](https://protik.info/about)');
   parts.push('- [Ideas](https://protik.info/ideas)');
-  parts.push('- [Media (Speaking, Research & Press)](https://protik.info/media)');
+  parts.push('- [Speaking](https://protik.info/speaking)');
+  parts.push('- [Media (Research, Writing & Press)](https://protik.info/media)');
   parts.push('- [How I work](https://protik.info/working-with-me)');
   parts.push('- [Contact](https://protik.info/contact)');
   parts.push('- [Press Kit](https://protik.info/press)');

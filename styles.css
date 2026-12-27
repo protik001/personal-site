@@ -1084,7 +1084,7 @@ a.logo-item:hover {
 .newsletter p { max-width: var(--measure-lede); margin: 0.5rem auto; }
 .newsletter-actions { display: flex; gap: 0.8rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
 
-/* --- Shared: FAQ column (about, media, coaching) --- */
+/* --- Shared: FAQ column (about, speaking, coaching) --- */
 .faq-list { max-width: 700px; margin: 0 auto; }
 
 /* --- Shared: pull-quote list (media) --- */

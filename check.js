@@ -9,7 +9,7 @@ const data = JSON.parse(fs.readFileSync('site-data.json', 'utf8'));
 const SITE = data.site.url;
 const issues = [];
 const today = new Date().toISOString().slice(0, 10);
-const PAGES = ['index.html', 'about.html', 'media.html', 'coaching.html', 'contact.html', 'working-with-me.html', 'ideas.html', 'press.html'];
+const PAGES = ['index.html', 'about.html', 'speaking.html', 'media.html', 'coaching.html', 'contact.html', 'working-with-me.html', 'ideas.html', 'press.html'];
 const { execSync } = require('child_process');
 const essayFiles = fs.readdirSync('ideas').filter(f => f.endsWith('.html'));
 const BLOCK_RE = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
@@ -108,7 +108,7 @@ for (const e of data.essays) {
 }
 
 // 6. FAQ visible == schema
-for (const p of ['about.html', 'media.html', 'coaching.html']) {
+for (const p of ['about.html', 'speaking.html', 'coaching.html']) {
   const src = fs.readFileSync(p, 'utf8');
   const vis = (src.match(/class="faq-question"/g) || []).length;
   let sch = 0, m;
@@ -233,7 +233,7 @@ async function checkWorker() {
   if (own !== String((await get('/everyone/onfim')).headers.get('Content-Security-Policy') || '')) issues.push('_worker.js: pages under /everyone/ need the /everyone CSP');
   if (!/font-src [^;]*data:/.test(own) || !own.includes('worker-src blob:')) issues.push('_worker.js: /everyone needs font-src data: and worker-src blob:');
   if (/font-src [^;]*data:/.test(csp)) issues.push('_worker.js: the /everyone CSP leaks onto other pages');
-  for (const [from, to] of [['http://www.protik.info/blog/?ref=x', `${SITE}/ideas?ref=x`], ['/speaking', `${SITE}/media`], ['/about-me', `${SITE}/about`], ['http://protik.info/about', `${SITE}/about`]]) {
+  for (const [from, to] of [['http://www.protik.info/blog/?ref=x', `${SITE}/ideas?ref=x`], ['/publications', `${SITE}/media`], ['/about-me', `${SITE}/about`], ['http://protik.info/about', `${SITE}/about`]]) {
     const r = await get(from);
     if (r.status !== 301 || r.headers.get('Location') !== to) issues.push(`_worker.js: ${from} gave ${r.status} ${r.headers.get('Location')} (want 301 ${to})`);
   }
