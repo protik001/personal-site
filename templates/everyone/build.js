@@ -17,4 +17,4 @@ const page = (meta, tail) => r('head.html').replace('<!--meta-->\n', () => meta)
   + '<script>\n' + r('model.js') + r('people.js') + r('app.js') + '</script>\n' + tail + '</body></html>\n';
 const out = process.argv[2] || __dirname, save = (f, s) => { fs.writeFileSync(path.join(out, f), s); console.log(f, Buffer.byteLength(s), 'bytes'); };
 save('everyone.html', page(r('site-head.html'), ''));
-if (!process.argv[2]) save('index.html', page(r('artifact-head.html'), r('hot.html')));
+if (!process.argv[2]) save('index.html', page(r('artifact-head.html'), r('hot.html')).replace(' download="everyone.html"', ' target="_blank" rel="noopener"')); // the private viewer blocks downloads
