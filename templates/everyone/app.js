@@ -49,7 +49,12 @@ function gap(y) {
 }
 
 /* ---------- drawing ---------- */
-const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+// Ask for the graphics card, then ask again for less. Where the browser still says no, soft.js draws the same picture without it.
+let gl = null, refusal = '', soft = null, grain = 1;
+cv.addEventListener('webglcontextcreationerror', e => { refusal = e.statusMessage || refusal; });
+for (const [kind, want] of [['webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }], ['webgl', { antialias: false, alpha: false }], ['webgl2'], ['experimental-webgl']]) {
+  try { gl = gl || cv.getContext(kind, want); } catch (e) { refusal = refusal || e.message; }
+}
 let W = 1, H = 1, dpr = 1;
 const cam = { x: 0, y: 0, p: 1, rot: 0.5, sx: 0, sy: 0 }; // p: css pixels per unit; sx, sy: shift of the centre
 const MAXP = 80;
@@ -105,18 +110,19 @@ void main(){float r=length(w),f=r/uAllR;vec3 o=vec3(0.);
  gl_FragColor=vec4(o*uFade,1.);}`;
 let P, B, quad;
 function program(vs, fs) {
-  const p = gl.createProgram();
+  const p = gl.createProgram(); let log = '';
   for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
     const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
-    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(gl.getShaderInfoLog(o));
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) log += gl.getShaderInfoLog(o) || 'a shader did not compile. ';
     gl.attachShader(p, o);
   }
   gl.linkProgram(p);
+  if (!gl.isContextLost() && (log || !gl.getProgramParameter(p, gl.LINK_STATUS))) throw new Error((log + (gl.getProgramInfoLog(p) || '')).trim() || 'a program did not link');
   const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0;
   for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
   return { p, u };
 }
-const haze = { stale: true, px: new Uint8Array(512 * 4) };
+const haze = { stale: true, made: 0, px: new Uint8Array(512 * 4) };
 function setup() {
   P = program(VS, FS); B = program(VQ, FQ);
   P.a = gl.getAttribLocation(P.p, 'a'); P.b = gl.getAttribLocation(P.p, 'b'); B.v = gl.getAttribLocation(B.p, 'v');
@@ -136,9 +142,10 @@ function updateHaze() {
     if (age < 105) { for (let k = 0; k < 24; k++) if (M.lifespan(Math.floor(m) + k * 7919, y) > age) s++; }
     haze.px[i * 4] = s / 24 * 255; haze.px[i * 4 + 3] = 255;
   }
+  haze.stale = false; haze.made++;
+  if (soft) return;
   gl.bindTexture(gl.TEXTURE_2D, haze.tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 512, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, haze.px);
-  haze.stale = false;
 }
 
 /* ---------- tiles, made in a worker where there is one ---------- */
@@ -151,8 +158,9 @@ try {
 } catch (e) { worker = null; }
 function keep(k, t) {
   const o = tiles.get(k); if (!o) return;
-  o.count = t.count; o.cx = t.cx; o.cy = t.cy; o.data = null;
-  o.buf = gl.createBuffer(); o.since = performance.now();
+  o.count = t.count; o.cx = t.cx; o.cy = t.cy; o.since = performance.now();
+  if (soft) { o.buf = soft.take(t, REF); return; }
+  o.buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, o.buf); gl.bufferData(gl.ARRAY_BUFFER, t.data, gl.STATIC_DRAW);
 }
 function unproject(px, py) {
@@ -194,13 +202,20 @@ function ask(list) {
     if (worker) { if (waiting >= 16) continue; waiting++; tiles.set(k, { used: frame }); worker.postMessage([k, L, x, y, REF]); }
     else if (performance.now() - t0 < 6) { tiles.set(k, { used: frame }); keep(k, M.tile(L, x, y, REF)); }
   }
-  if (tiles.size > 420) for (const [k, t] of tiles) if (t.buf && t.used < frame - 60) { gl.deleteBuffer(t.buf); tiles.delete(k); if (tiles.size < 320) break; }
+  const most = soft ? 240 : 420;
+  if (tiles.size > most) for (const [k, t] of tiles) if (t.buf && t.used < frame - 60) { if (!soft) gl.deleteBuffer(t.buf); tiles.delete(k); if (tiles.size < most * .75) break; }
 }
 let kids = 0, kidsTo = 0;
 function draw(now) {
   frame++;
   const a = tilt(), F = 1.7 * Math.max(W, H) * dpr, list = visibleTiles();
   ask(list);
+  const fade = 1 - clamp(Math.log(cam.p / fit(R)) / Math.log(500), 0, 1);
+  if (fade > 0 && haze.stale) updateHaze();
+  if (soft) {
+    const ready = []; for (const [L, x, y, al] of list) { const t = tiles.get(L + '/' + x + '/' + y); if (t && t.buf && t.count) ready.push([t, al * Math.min(1, (now - t.since) / 350 + .02)]); }
+    return soft.draw({ cam, tilt: a, R, R1: live ? R : radiusAt(T), T: live ? NOW : T, cut: live ? countNow() : M.born(T), live, kids, fade, haze, tiles: ready, time: calm ? 0 : now / 1000 % 1000, size: clamp(cam.p * 1.15, grain * dpr > 1.5 ? 1.85 : 2.2, 74) });
+  }
   gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.082, .039, .098, 1); gl.clear(gl.COLOR_BUFFER_BIT);
   const common = q => {
     gl.useProgram(q.p);
@@ -208,9 +223,7 @@ function draw(now) {
     gl.uniform2f(q.u.uHalf, W * dpr / 2, H * dpr / 2); gl.uniform2f(q.u.uShift, cam.sx * dpr, cam.sy * dpr);
     gl.uniform1f(q.u.uF, F); gl.uniform1f(q.u.uP, cam.p * dpr); gl.uniform1f(q.u.uKids, kids);
   };
-  const fade = 1 - clamp(Math.log(cam.p / fit(R)) / Math.log(500), 0, 1);
   if (fade > 0) {
-    if (haze.stale) updateHaze();
     common(B); gl.bindTexture(gl.TEXTURE_2D, haze.tex);
     gl.uniform2f(B.u.uCam, cam.x, cam.y); gl.uniform1f(B.u.uSpan, R * 1.55); gl.uniform1f(B.u.uAllR, R);
     gl.uniform1f(B.u.uR, live ? R : radiusAt(T)); gl.uniform1f(B.u.uPx, 1.1 / cam.p); gl.uniform1f(B.u.uFade, fade);
@@ -313,8 +326,8 @@ function chase(p) {
 // Whether the visitor may steer: always, except while the walk itself is moving through time.
 function free() { if (mode === 'intro') explore(); $('hint').hidden = true; return !(mode === 'walk' && sweep); }
 const fingers = new Map();
-let grab = null, moved = 0, pinch = 0, vel = null;
-const zoomAt = (px, py, k) => { const a = unproject(px, py); cam.p = clamp(cam.p * k, fit(R) * .7, MAXP); const b = unproject(px, py); cam.x += a[0] - b[0]; cam.y += a[1] - b[1]; keepIn(); };
+let grab = null, moved = 0, pinch = 0, vel = null, stirred = 0;
+const zoomAt = (px, py, k) => { const a = unproject(px, py); stirred = performance.now(); cam.p = clamp(cam.p * k, fit(R) * .7, MAXP); const b = unproject(px, py); cam.x += a[0] - b[0]; cam.y += a[1] - b[1]; keepIn(); };
 function keepIn() { const r = Math.hypot(cam.x, cam.y), m = R * 1.02; if (r > m) { cam.x *= m / r; cam.y *= m / r; } }
 const middle = () => { const f = [...fingers.values()]; return [(f[0][0] + f[f.length - 1][0]) / 2, (f[0][1] + f[f.length - 1][1]) / 2]; };
 cv.addEventListener('pointerdown', e => {
@@ -343,6 +356,10 @@ const lift = e => {
 };
 cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
 cv.addEventListener('wheel', e => { e.preventDefault(); if (!free()) return; flight = null; chasing = false; zoomAt(e.clientX, e.clientY, Math.exp(-clamp(e.deltaY * (e.deltaMode ? 20 : 1), -120, 120) * (e.ctrlKey ? .01 : .0028))); }, { passive: false });
+// Safari on a Mac tells a page about a pinch on the trackpad in its own way.
+let spread = 1;
+cv.addEventListener('gesturestart', e => { e.preventDefault(); spread = 1; });
+cv.addEventListener('gesturechange', e => { e.preventDefault(); if (fingers.size || !free()) return; flight = null; chasing = false; zoomAt(e.clientX, e.clientY, e.scale / spread); spread = e.scale; });
 const hitAt = (x, y, r) => { let best = null, d = r; for (const h of hits) { const q = Math.hypot(h[0] - x, h[1] - y); if (q < d) { d = q; best = h[2]; } } return best; };
 function tap(x, y) {
   if (mode !== 'explore') return;
@@ -359,13 +376,22 @@ function tap(x, y) {
   if (best) open(known(best));
 }
 const known = n => PEOPLE.find(p => p.n === n) || mine.find(m => m.n === n) || { n, pos: M.place(n), kind: 'anyone' };
-cv.addEventListener('keydown', e => {
-  if (!marksOn) return;
-  const d = { ArrowLeft: [-90, 0], ArrowRight: [90, 0], ArrowUp: [0, -90], ArrowDown: [0, 90] }[e.key];
-  if (d) { flight = null; chasing = false; const p = unproject(W / 2 + cam.sx + d[0], H / 2 - cam.sy + d[1]); cam.x = p[0]; cam.y = p[1]; keepIn(); }
-  else if (e.key === '+' || e.key === '=') zoomBy(2.4); else if (e.key === '-') zoomBy(1 / 2.4);
-  else if (e.key === 'Enter') tap(W / 2 + cam.sx, H / 2 - cam.sy); else return;
+// Keys. They work wherever the focus is, except in a field, and leave Enter and the space bar to buttons.
+function steer(e) {
+  const d = { ArrowLeft: [-90, 0], ArrowRight: [90, 0], ArrowUp: [0, -90], ArrowDown: [0, 90] }[e.key], onDisc = document.activeElement === cv, open = panels.some(p => !$(p).hidden);
+  if (d && open && !onDisc) { // reading a card: left and right turn the page, up and down scroll it
+    const b = d[0] && !$('card').hidden && $(d[0] < 0 ? 'earlier' : 'later'); if (!b) return; b.click();
+  } else if (d) { flight = null; chasing = false; stirred = performance.now(); const p = unproject(W / 2 + cam.sx + d[0], H / 2 - cam.sy + d[1]); cam.x = p[0]; cam.y = p[1]; keepIn(); }
+  else if (e.key === '+' || e.key === '=') zoomBy(2.4); else if (e.key === '-' || e.key === '_') zoomBy(1 / 2.4);
+  else if (e.key === 'Enter' && onDisc) tap(W / 2 + cam.sx, H / 2 - cam.sy); else return;
   e.preventDefault();
+}
+addEventListener('keydown', e => {
+  if (e.defaultPrevented) return;
+  if (e.key === 'Escape') { if (panels.some(p => !$(p).hidden)) close(); else if (mode === 'walk') leave(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (mode === 'explore') steer(e);
+  else if (mode === 'walk' && !$('story').hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { $(e.key === 'ArrowRight' ? 'next' : 'back').click(); e.preventDefault(); }
 });
 const zoomBy = k => { const s = sweep; fly(cam.x, cam.y, clamp(cam.p * k, fit(R), MAXP)); sweep = s; };
 $('zin').onclick = () => zoomBy(4); $('zout').onclick = () => zoomBy(1 / 4);
@@ -383,22 +409,23 @@ function show(id) {
 }
 function close() {
   picked = null; chasing = false; arrived = false; show(null); setHash('');
-  if (!gl) return list();
   if (returnTo && returnTo.isConnected && returnTo.offsetParent) returnTo.focus({ preventScroll: true }); returnTo = null;
 }
 let hash = '';
 const setHash = h => { if (h === hash) return; hash = h; try { location.replace('#' + h); } catch (e) {} };
 const WIDE = matchMedia('(min-width:820px) and (min-height:601px)'), LAND = matchMedia('(orientation:landscape) and (max-height:600px)');
+// The opening screen: how much room there is above the title, and the size at which the whole disc fits in it.
+const room = () => $('intro').querySelector('h1').getBoundingClientRect().top;
+const opening = () => fit(R) * (W < H ? 1 : LAND.matches ? .88 : clamp((room() / 2 - 8) / (fit(R) * R * .6), .5, .88));
 // Keep the light you are looking at clear of whatever panel is open.
 function aim() {
   const p = ['story', ...panels].map($).find(e => !e.hidden);
-  if (!$('intro').hidden) shiftTo = LAND.matches ? [W * .22, 0] : [0, H * .17];
+  if (!$('intro').hidden) shiftTo = LAND.matches ? [W * .22, 0] : [0, H / 2 - (W < H ? (room() + 62) / 2 : room() / 2 + 6)];
   else if (!p) shiftTo = [0, LAND.matches ? H * .16 : W < 820 ? H * .05 : H * .06];
   else if (LAND.matches || (WIDE.matches && p.id !== 'story')) shiftTo = [p.offsetWidth / 2, 0];
   else shiftTo = [0, Math.min(p.offsetHeight, H * .62) / 2];
 }
 for (const x of document.querySelectorAll('.x')) x.onclick = close;
-addEventListener('keydown', e => { if (e.key === 'Escape' && panels.some(p => !$(p).hidden)) close(); });
 
 function open(m, stay) {
   const c = $('card'), y = m.kind === 'named' ? m.y : M.yearOf(m.n); picked = m;
@@ -414,7 +441,7 @@ function open(m, stay) {
     const s = el('p', 'Sources: ', 'small'); m.src.forEach((l, i) => { const a = el('a', l[0]); a.href = l[1]; a.rel = 'noopener'; a.target = '_blank'; s.append(i ? ', ' : '', a); }); c.append(s);
     if (where && m.region !== where) where = '';
     const some = among(), i = some.indexOf(m), n = some.length; last = m;
-    act('Earlier', () => open(some[(i + n - 1) % n])); act('Later', () => open(some[(i + 1) % n]), 1); act('All of them', list);
+    act('Earlier', () => open(some[(i + n - 1) % n])).id = 'earlier'; act('Later', () => open(some[(i + 1) % n]), 1).id = 'later'; act('All of them', list);
     setHash(m.id);
   } else if (m.kind === 'mine') {
     const before = m.n - 1, since = countNow() - m.n, share = before / countNow() * 100;
@@ -577,7 +604,9 @@ $('begin').onclick = () => { walk(0); $('next').focus({ preventScroll: true }); 
 $('skip').onclick = () => { explore(); home(); };
 $('again').onclick = () => { picked = null; setHash(''); walk(0); $('next').focus({ preventScroll: true }); };
 $('next').onclick = () => { if (step === WALK.length - 1) { explore(); you(); } else walk(step + 1); };
-$('back').onclick = () => { if (step) walk(step - 1); else { explore(); home(); } };
+const leave = () => { explore(); home(); };
+$('back').onclick = () => { if (step) walk(step - 1); else leave(); };
+$('leave').onclick = leave;
 
 /* ---------- the dock ---------- */
 $('year').addEventListener('input', e => { stop(); clearInterval(stills); stills = 0; const v = e.target.value / 1000; setTime(v >= 1 ? NOW : M.yearOf(Math.max(2, v * v * REF))); });
@@ -641,15 +670,18 @@ function words() {
   const z = $('since'), k = Math.floor(countNow() - REF); if (z) z.textContent = 'Since you opened this page, about ' + comma(k) + ' people have been born and ' + comma(k * DEATHS / RATE) + ' have died.';
   const y = $('tally'); if (y) y.textContent = comma(countNow()) + ' by this page’s count';
 }
+let coarse = 1; // without the graphics card: how far a slow computer has had to cut the detail
 function size() {
   dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth || 1; H = cv.clientHeight || 1;
   const far = cam.p <= fit(R) * 1.3;
-  for (const c of [cv, mk]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
-  if (far && !flight && !sweep && step < 0) cam.p = fit(R) * ($('intro').hidden || W < H ? 1 : .88); aim();
+  for (const c of soft ? [mk] : [cv, mk]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  if (soft) { const s = Math.min(dpr, Math.sqrt(1.3e6 / (W * H))); grain = s / dpr; soft.size(W, H, s * coarse); }
+  if (far && !flight && !sweep && step < 0) cam.p = $('intro').hidden ? fit(R) : opening(); aim();
 }
 function tick(now) {
   requestAnimationFrame(tick);
-  if (gl.isContextLost()) return;
+  if (!soft && gl.isContextLost()) return;
+  if (soft && !flight && !sweep && !vel && !chasing && !fingers.size && now - stirred > 500 && now - prev < 48) return; // nothing much is moving, so spare the processor
   const dt = Math.min(100, now - prev || 16); prev = now;
   for (const m of [flight, sweep]) if (m) { const k = clamp((now - m.t0) / m.ms, 0, 1); m.step(k); if (k >= 1) { if (flight === m) flight = null; if (sweep === m) sweep = null; if (m.then) m.then(); } }
   if (vel && !fingers.size) { cam.x += vel[0] / cam.p; cam.y += vel[1] / cam.p; const k = Math.exp(-dt / 220); vel[0] *= k; vel[1] *= k; keepIn(); if (Math.hypot(vel[0], vel[1]) < .2) vel = null; }
@@ -657,9 +689,12 @@ function tick(now) {
   const e = calm ? 1 : 1 - Math.exp(-dt / 260);
   cam.sx += (shiftTo[0] - cam.sx) * e; cam.sy += (shiftTo[1] - cam.sy) * e; kids += (kidsTo - kids) * (calm ? 1 : 1 - Math.exp(-dt / 500));
   if (!calm && !fingers.size && !flight) cam.rot += dt * 1.6e-5 * clamp(1 - Math.log(cam.p / fit(R)) / 2, 0, 1);
-  // Draw fewer points if this device is struggling.
-  slow = slow * .95 + dt * .05; if (frame > 60 && frame % 40 === 0 && !everyone.hold) { if (slow > 26 && sparse < 5) sparse += .4; else if (slow < 17.5 && sparse > DENSE) sparse -= .1; }
-  draw(now); drawMarks(); words();
+  // Draw fewer points if this device is struggling, and without the graphics card, coarser ones after that.
+  if (soft) { const t = performance.now(); draw(now); slow = slow * .9 + (performance.now() - t) * .1; if (frame > 20 && frame % 20 === 0 && !everyone.hold && slow > 26) { if (sparse < 3.4) sparse += .4; else if (coarse > .5) { coarse *= .85; size(); } } }
+  else slow = slow * .95 + dt * .05;
+  if (!soft && frame > 60 && frame % 40 === 0 && !everyone.hold) { if (slow > 26 && sparse < 5) sparse += .4; else if (slow < 17.5 && sparse > DENSE) sparse -= .1; }
+  if (!soft) draw(now);
+  drawMarks(); words();
   if (live && cam.p > 12) { const c = Math.floor(countNow()); if (c !== lastBirth) { lastBirth = c; const s = toScreen(...M.place(c)); if (s[0] > 0 && s[0] < W && s[1] > 0 && s[1] < H) chime(c, .03); } }
 }
 function route() {
@@ -669,16 +704,22 @@ function route() {
   explore(); arrived = true; open(p || known(n));
   return true;
 }
-if (!gl) {
-  document.body.style.background = 'radial-gradient(circle at 50% 36%,#4a1f26 0,#3a2140 30%,#ffd48a 36%,#150a19 42%)';
-  $('begin').hidden = $('daily').hidden = true; $('skip').textContent = 'Meet the people'; $('skip').onclick = () => { explore(); $('dock').hidden = $('zoom').hidden = true; list(); };
-  $('again').hidden = true; addEventListener('hashchange', route); if (location.hash.length > 1) { $('skip').click(); route(); $('dock').hidden = $('zoom').hidden = true; }
-  $('intro').querySelectorAll('p')[1].hidden = true; $('intro').querySelector('p').textContent = 'This page draws one light for every person ever born, but this browser can’t show 3D graphics. You can still read about the people.';
-} else {
-  cv.addEventListener('webglcontextlost', e => e.preventDefault());
-  cv.addEventListener('webglcontextrestored', () => { tiles.clear(); waiting = 0; setup(); });
-  setup(); size(); cam.p = fit(R) * (W < H ? 1 : .88); cam.sy = H * .17; new ResizeObserver(size).observe(cv);
-  addEventListener('hashchange', route); route(); requestAnimationFrame(tick);
-  Object.assign(everyone, { cam, M, walk, explore, open, setTime, PEOPLE, WALK, state: () => ({ tiles: tiles.size, waiting, slow, sparse, finest, T, busy: !!(flight || sweep) }) });
+// Draw without the graphics card from now on. why: what the browser said, for the small print.
+function goSoft(why) {
+  if (soft) return;
+  const c = el('canvas'); c.id = 'soft'; cv.after(c); soft = Soft(c); tiles.clear(); sparse = Math.max(sparse, 2.3); haze.stale = true;
+  $('why').textContent = why || 'none given'; $('soft-note').hidden = $('plain').hidden = false; size();
 }
+$('plain').onclick = () => { show('about'); $('soft-note').scrollIntoView({ block: 'center' }); };
+if (gl) {
+  let lost = 0;
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); clearTimeout(lost); lost = setTimeout(() => goSoft('It took the graphics card away while the page was open. ' + (e.statusMessage || '')), 2500); });
+  cv.addEventListener('webglcontextrestored', () => { clearTimeout(lost); if (soft) return; tiles.clear(); try { setup(); } catch (e) { goSoft(e.message); } });
+  try { setup(); } catch (e) { goSoft(e.message); }
+} else goSoft(refusal);
+size(); cam.p = opening(); cam.sx = shiftTo[0]; cam.sy = shiftTo[1]; new ResizeObserver(size).observe(cv);
+if (document.fonts) document.fonts.ready.then(size);
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) $('hint').textContent = 'Each ring is someone who left a trace. Click one to meet them. Drag to move, scroll to go closer.';
+addEventListener('hashchange', route); route(); requestAnimationFrame(tick);
+Object.assign(everyone, { cam, M, walk, explore, open, setTime, goSoft, PEOPLE, WALK, state: () => ({ tiles: tiles.size, waiting, slow, sparse, finest, T, soft: !!soft, coarse, busy: !!(flight || sweep) }) });
 }

@@ -15,7 +15,7 @@ ${p.quote ? `<p>“${esc(p.quote.replace(/“/g, '‘').replace(/”/g, '’'))}
 
 const page = (meta, tail) => r('head.html').replace('<!--meta-->\n', () => meta).replace('<!--fonts-->', () => '<style>\n' + r('fonts.css') + '</style>')
   .replace('</head>', () => r('noscript.html') + '</head>').replace('<!--lives-->', () => lives)
-  + '<script>\n' + r('model.js') + r('people.js') + r('app.js') + '</script>\n' + tail + '</body></html>\n';
+  + '<script>\n' + r('model.js') + r('people.js') + r('soft.js') + r('app.js') + '</script>\n' + tail + '</body></html>\n';
 const out = process.argv[2] || __dirname, save = (f, s) => fs.writeFileSync(path.join(out, f), s);
 save('everyone.html', page(r('site-head.html'), ''));
 if (!process.argv[2]) save('index.html', page(r('artifact-head.html'), r('hot.html')).replace(' download="everyone.html"', ' target="_blank" rel="noopener"')); // the private viewer blocks downloads

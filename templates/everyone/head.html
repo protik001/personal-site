@@ -14,7 +14,7 @@ h1,h2,blockquote,.date{font-family:Alegreya,Georgia,serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #gl{touch-action:none;cursor:grab;outline-offset:-4px}
 #gl.drag{cursor:grabbing}
-#marks{pointer-events:none}
+#marks,#soft{pointer-events:none}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);cursor:pointer}
 button:hover{border-color:var(--soft)}
@@ -40,7 +40,7 @@ h2:focus{outline:none}
 #intro .row{margin-top:20px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 #intro .row{justify-content:center}
-#daily{margin-top:8px;border-color:transparent;background:none}#daily span{color:var(--fire);text-decoration:underline;text-underline-offset:3px}
+#daily,#plain{border-color:transparent;background:none}#daily{margin-top:8px}#plain{display:block;margin:-6px auto 0;font-size:15px;color:var(--soft)}#daily span,#plain span{color:var(--fire);text-decoration:underline;text-underline-offset:3px}
 
 .card{position:fixed;left:12px;right:12px;bottom:12px;max-height:62dvh;overflow:auto;padding:18px 18px 16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overscroll-behavior:contain}
 .card h2{font-size:28px;line-height:1.1;margin:0 44px 4px 0;font-weight:600}
@@ -55,7 +55,7 @@ blockquote cite{display:block;margin-top:4px;font:500 15px/1.4 "Alegreya Sans",s
 #story{min-height:196px;display:flex;flex-direction:column}
 #story p{font-size:18px;line-height:1.42}
 #story .row:last-child{position:static;margin:auto 0 0;padding:0;align-items:center}
-#story h2{margin-right:0;margin-bottom:8px}
+#story h2{margin-bottom:8px}
 #story .row span{flex:1;color:var(--soft);font-size:15px;text-align:center}
 
 #dock{position:fixed;left:0;right:0;bottom:0;padding:34px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 34%);pointer-events:none}
@@ -124,9 +124,11 @@ li button.del{flex:none;width:44px;justify-content:center;font-size:20px;color:v
  <p>The first people are at the centre, the newest at the rim. The bright ones are alive today. Up close, each light is one person.</p>
  <div class="row"><button class="main" id="begin">Start at the beginning</button><button id="skip">Look around</button></div>
  <button id="daily">Today’s person: <span></span></button>
+ <button id="plain" hidden>Drawn without 3D graphics. <span>Why?</span></button>
 </section>
 
 <section id="story" class="card" aria-live="polite" hidden>
+ <button class="x" id="leave" aria-label="Leave the walk">×</button>
  <h2></h2><p></p>
  <div class="row"><button id="back">Back</button><span></span><button id="next" class="main">Next</button></div>
 </section>
@@ -159,6 +161,7 @@ li button.del{flex:none;width:44px;justify-content:center;font-size:20px;color:v
  <p><button id="again">Start at the beginning</button></p>
  <p>The first person is at the centre and the latest is at the rim. Everyone sits in order of birth, and equal areas hold equal numbers of people. Bright lights are alive in the year shown. The rest have died.</p>
  <p>From far away the page shows a sample, because no screen has 117 billion points. As you come closer it fills in the others, until each light is one person with a number and a place of their own.</p>
+ <p class="small" id="soft-note" hidden>This browser would not let the page use the graphics card, so your processor is drawing the picture, with fewer points. If that is a surprise, try quitting the browser completely and opening it again. The browser’s reason: <span id="why"></span></p>
  <h3>What is known</h3>
  <p>The count is by Toshiko Kaneda and Carl Haub at the <a href="https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/">Population Reference Bureau</a>: 117 billion births up to 2022. This page adds about 132 million a year since then, from <a href="https://m.statisticstimes.com/demographics/world-demographics.php">UN figures</a>.</p>
  <p>It is a careful guess. There are no population records for more than 99% of human history. The starting date, 190,000 BCE, is a choice, and so are the two people it starts with. The true total could be billions away.</p>
