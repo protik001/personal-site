@@ -52,7 +52,14 @@ function gap(y) {
 // Ask for the graphics card, then ask again for less. Where the browser still says no, soft.js draws the same picture without it.
 let gl = null, refusal = '', soft = null, grain = 1;
 cv.addEventListener('webglcontextcreationerror', e => { refusal = e.statusMessage || refusal; });
-for (const [kind, want] of [['webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }], ['webgl', { antialias: false, alpha: false }], ['webgl2'], ['experimental-webgl']]) {
+// A browser that sees its graphics process crash a few times turns the graphics card off for every page. So count the
+// times it has been lost here in the last day, and after the second don't touch it. This page must never be the cause.
+const DAY = 864e5, losses = () => { try { return JSON.parse(localStorage.getItem('everyone.lost') || '[]').filter(t => Math.abs(Date.now() - t) < DAY); } catch (e) { return []; } };
+let lostHere = 0;
+const lose = () => { const l = [...losses(), Date.now()]; try { localStorage.setItem('everyone.lost', JSON.stringify(l.slice(-5))); } catch (e) {} return Math.max(l.length, ++lostHere); };
+const TWICE = 'It lost the graphics card twice in a day while this page was open. This page will not ask for it again until tomorrow, in case it was the cause.';
+if (losses().length > 1) refusal = TWICE;
+else for (const [kind, want] of [['webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }], ['webgl', { antialias: false, alpha: false }], ['webgl2'], ['experimental-webgl']]) {
   try { gl = gl || cv.getContext(kind, want); } catch (e) { refusal = refusal || e.message; }
 }
 let W = 1, H = 1, dpr = 1;
@@ -708,12 +715,17 @@ function route() {
 function goSoft(why) {
   if (soft) return;
   const c = el('canvas'); c.id = 'soft'; cv.after(c); soft = Soft(c); tiles.clear(); sparse = Math.max(sparse, 2.3); haze.stale = true;
-  $('why').textContent = why || 'none given'; $('soft-note').hidden = $('plain').hidden = false; size();
+  $('why').textContent = why || 'none given'; $('retry').hidden = losses().length < 2; $('soft-note').hidden = $('plain').hidden = false; size();
 }
+$('retry').onclick = () => { try { localStorage.removeItem('everyone.lost'); } catch (e) {} location.reload(); };
 $('plain').onclick = () => { show('about'); $('soft-note').scrollIntoView({ block: 'center' }); };
 if (gl) {
   let lost = 0;
-  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); clearTimeout(lost); lost = setTimeout(() => goSoft('It took the graphics card away while the page was open. ' + (e.statusMessage || '')), 2500); });
+  cv.addEventListener('webglcontextlost', e => {
+    clearTimeout(lost); if (soft) return;
+    if (lose() > 1) return goSoft(TWICE); // without preventDefault the browser does not try to give it back
+    e.preventDefault(); lost = setTimeout(() => goSoft('It took the graphics card away while the page was open. ' + (e.statusMessage || '')), 2500);
+  });
   cv.addEventListener('webglcontextrestored', () => { clearTimeout(lost); if (soft) return; tiles.clear(); try { setup(); } catch (e) { goSoft(e.message); } });
   try { setup(); } catch (e) { goSoft(e.message); }
 } else goSoft(refusal);
