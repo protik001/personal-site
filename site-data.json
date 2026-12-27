@@ -184,6 +184,12 @@
       "title": "The warning lights stay green",
       "rowTitle": "The warning lights stay green",
       "headline": "The Warning Lights Stay Green: Guardrail Metrics for AI Rollouts",
+      "searchTitle": "Guardrail Metrics for AI Rollouts",
+      "related": [
+        "what-product-leaders-actually-do",
+        "evaluating-llm-features-before-shipping",
+        "the-great-unbundling-of-product-management"
+      ],
       "pillar": "Product Leadership",
       "pillarColor": "leadership",
       "pillarLabel": "Leadership",
@@ -211,6 +217,12 @@
       "title": "The same conversations",
       "rowTitle": "The same conversations",
       "headline": "The same conversations",
+      "searchTitle": "Why Good Product Managers Get Stuck",
+      "related": [
+        "what-product-leaders-actually-do",
+        "the-great-unbundling-of-product-management",
+        "what-i-got-wrong-as-a-founder"
+      ],
       "pillar": "Product Leadership",
       "pillarColor": "leadership",
       "pillarLabel": "Leadership",
@@ -238,6 +250,12 @@
       "title": "The meter is always running",
       "rowTitle": "The meter is always running",
       "headline": "The Meter Is Always Running: What Generative AI Actually Costs",
+      "searchTitle": "What Generative AI Actually Costs",
+      "related": [
+        "evaluating-llm-features-before-shipping",
+        "shipping-ai-in-regulated-industries",
+        "pivoting-to-enterprise-saas"
+      ],
       "pillar": "AI Product Strategy",
       "pillarColor": "ai",
       "pillarLabel": "AI Strategy",
@@ -260,6 +278,12 @@
       "title": "Marking the model's homework",
       "rowTitle": "Marking the model's homework",
       "headline": "Marking the model's homework",
+      "searchTitle": "How to Evaluate LLM Features Before Shipping",
+      "related": [
+        "how-to-build-trust-into-ai-products",
+        "shipping-ai-in-regulated-industries",
+        "the-genai-pnl"
+      ],
       "pillar": "AI Product Strategy",
       "pillarColor": "ai",
       "pillarLabel": "AI Strategy",
@@ -282,6 +306,12 @@
       "title": "Everybody wants the home screen",
       "rowTitle": "Everybody wants the home screen",
       "headline": "Everybody wants the home screen",
+      "searchTitle": "Consumer Growth at Superapp Scale: Lessons from Grab",
+      "related": [
+        "marketplace-lessons-from-ola",
+        "how-to-build-trust-into-ai-products",
+        "pivoting-to-enterprise-saas"
+      ],
       "pillar": "Marketplace & Platforms",
       "pillarColor": "marketplace",
       "pillarLabel": "Growth",
@@ -304,6 +334,12 @@
       "title": "From consumer app to $20M enterprise ARR",
       "rowTitle": "From consumer app to $20M enterprise ARR",
       "headline": "From consumer app to $20M enterprise ARR",
+      "searchTitle": "From Consumer App to $20M Enterprise ARR",
+      "related": [
+        "shipping-ai-in-regulated-industries",
+        "the-roi-of-care",
+        "the-genai-pnl"
+      ],
       "pillar": "Product Leadership",
       "pillarColor": "leadership",
       "pillarLabel": "Enterprise SaaS",
@@ -326,6 +362,12 @@
       "title": "Vibe-coding the nuptial archive",
       "rowTitle": "Vibe-coding the nuptial archive",
       "headline": "Vibe-Coding the Nuptial Archive",
+      "searchTitle": "How I Vibe-Coded My Wedding Album",
+      "related": [
+        "the-great-unbundling-of-product-management",
+        "the-genai-pnl",
+        "evaluating-llm-features-before-shipping"
+      ],
       "pillar": "Side Project",
       "pillarColor": "side",
       "pillarLabel": "Side Project",
@@ -347,6 +389,12 @@
       "title": "Payments at scale: what I learned about fintech at Grab",
       "rowTitle": "Payments at scale: what I learned about fintech at Grab",
       "headline": "Payments at Scale: What I Learned About Fintech at Grab",
+      "searchTitle": "Payments at Scale: What I Learned About Fintech at Grab",
+      "related": [
+        "growth-at-superapp-scale",
+        "how-to-build-trust-into-ai-products",
+        "pivoting-to-enterprise-saas"
+      ],
       "pillar": "Marketplace & Platforms",
       "pillarColor": "marketplace",
       "pillarLabel": "Marketplace",
@@ -369,6 +417,12 @@
       "title": "Marketplace lessons from Ola: supply-demand, fraud, and driver economics",
       "rowTitle": "Marketplace lessons from Ola",
       "headline": "Marketplace Lessons from Ola: Supply-Demand, Fraud, and Driver Economics",
+      "searchTitle": "Marketplace Lessons from Ola",
+      "related": [
+        "growth-at-superapp-scale",
+        "what-i-got-wrong-as-a-founder",
+        "how-to-build-trust-into-ai-products"
+      ],
       "pillar": "Marketplace & Platforms",
       "pillarColor": "marketplace",
       "pillarLabel": "Marketplace",
@@ -391,6 +445,12 @@
       "title": "The anatomy of startup blind spots",
       "rowTitle": "The anatomy of startup blind spots",
       "headline": "The Anatomy of Startup Blind Spots: What I Got Wrong as a Three-Time Founder",
+      "searchTitle": "What I Got Wrong as a Three-Time Founder",
+      "related": [
+        "pivoting-to-enterprise-saas",
+        "why-product-managers-get-stuck",
+        "marketplace-lessons-from-ola"
+      ],
       "pillar": "Founder",
       "pillarColor": "founder",
       "pillarLabel": "Founder",
@@ -413,6 +473,12 @@
       "title": "The architecture of algorithmic trust",
       "rowTitle": "The architecture of algorithmic trust",
       "headline": "The Architecture of Algorithmic Trust: How to Build Trust Into AI Products",
+      "searchTitle": "How to Build Trust Into AI Products",
+      "related": [
+        "shipping-ai-in-regulated-industries",
+        "evaluating-llm-features-before-shipping",
+        "designing-for-trust-in-mental-health-apps"
+      ],
       "pillar": "Trust & High-Stakes Design",
       "pillarColor": "trust",
       "pillarLabel": "Trust",
@@ -435,6 +501,12 @@
       "title": "The architecture of consequential AI",
       "rowTitle": "The architecture of consequential AI",
       "headline": "The Architecture of Consequential AI: Shipping AI Features in Regulated Industries",
+      "searchTitle": "Shipping AI Features in Regulated Industries",
+      "related": [
+        "how-to-build-trust-into-ai-products",
+        "evaluating-llm-features-before-shipping",
+        "pivoting-to-enterprise-saas"
+      ],
       "pillar": "Regulated & High-Compliance Tech",
       "pillarColor": "regulated",
       "pillarLabel": "Regulated Tech",
@@ -457,6 +529,12 @@
       "title": "What product leaders actually do",
       "rowTitle": "What product leaders actually do",
       "headline": "What Product Leaders Actually Do",
+      "searchTitle": "What Product Leaders Actually Do",
+      "related": [
+        "why-product-managers-get-stuck",
+        "the-great-unbundling-of-product-management",
+        "guardrail-metrics-for-ai-rollouts"
+      ],
       "pillar": "Product Leadership",
       "pillarColor": "leadership",
       "pillarLabel": "Leadership",
@@ -478,6 +556,12 @@
       "title": "The great unbundling of product management: why 2026 belongs to the impact architect",
       "rowTitle": "The great unbundling of product management",
       "headline": "The Great Unbundling of Product Management",
+      "searchTitle": "The Great Unbundling of Product Management",
+      "related": [
+        "what-product-leaders-actually-do",
+        "guardrail-metrics-for-ai-rollouts",
+        "how-i-vibe-coded-my-wedding-album"
+      ],
       "pillar": "Product Leadership",
       "pillarColor": "leadership",
       "pillarLabel": "Leadership",
@@ -499,6 +583,12 @@
       "title": "The ROI of care: investing in mental health as infrastructure for performance",
       "rowTitle": "The ROI of care",
       "headline": "The ROI of Care: Investing in Mental Health as Infrastructure for Performance",
+      "searchTitle": "The ROI of Care: Investing in Workplace Mental Health",
+      "related": [
+        "pivoting-to-enterprise-saas",
+        "how-ai-is-personalising-mental-health-support",
+        "designing-for-trust-in-mental-health-apps"
+      ],
       "pillar": "Regulated & High-Compliance Tech",
       "pillarColor": "regulated",
       "pillarLabel": "Regulated Tech",
@@ -520,6 +610,12 @@
       "title": "What humans still do best, and why that should shape the future of AI in mental health",
       "rowTitle": "What humans still do best",
       "headline": "What Humans Still Do Best",
+      "searchTitle": "What Humans Still Do Best in AI Mental Health Care",
+      "related": [
+        "when-ai-becomes-an-echo-chamber",
+        "how-to-build-trust-into-ai-products",
+        "designing-for-trust-in-mental-health-apps"
+      ],
       "pillar": "AI Product Strategy",
       "pillarColor": "ai",
       "pillarLabel": "AI Strategy",
@@ -541,6 +637,12 @@
       "title": "Designing for trust in mental health apps: why UX is care",
       "rowTitle": "Designing for trust in mental health apps",
       "headline": "Designing for Trust in Mental Health Apps: Why UX Is Care",
+      "searchTitle": "Designing for Trust in Mental Health Apps: Why UX Is Care",
+      "related": [
+        "how-to-build-trust-into-ai-products",
+        "how-ai-is-personalising-mental-health-support",
+        "what-humans-still-do-best"
+      ],
       "pillar": "Trust & High-Stakes Design",
       "pillarColor": "trust",
       "pillarLabel": "Trust",
@@ -562,6 +664,12 @@
       "title": "When AI becomes an echo chamber: the ethical risk to mental health",
       "rowTitle": "When AI becomes an echo chamber",
       "headline": "When AI Becomes an Echo Chamber: The Ethical Risk to Mental Health",
+      "searchTitle": "When AI Becomes an Echo Chamber: The Ethical Risk to Mental Health",
+      "related": [
+        "how-to-build-trust-into-ai-products",
+        "what-humans-still-do-best",
+        "shipping-ai-in-regulated-industries"
+      ],
       "pillar": "AI Product Strategy",
       "pillarColor": "ai",
       "pillarLabel": "AI Strategy",
@@ -583,6 +691,12 @@
       "title": "How AI is personalising mental health support at scale",
       "rowTitle": "How AI is personalising mental health support at scale",
       "headline": "How AI is Personalising Mental Health Support at Scale",
+      "searchTitle": "How AI is Personalising Mental Health Support at Scale",
+      "related": [
+        "when-ai-becomes-an-echo-chamber",
+        "what-humans-still-do-best",
+        "evaluating-llm-features-before-shipping"
+      ],
       "pillar": "AI Product Strategy",
       "pillarColor": "ai",
       "pillarLabel": "AI Strategy",
