@@ -29,6 +29,13 @@ for (const e of data.essays) {
 // 2b. every essay has keywords in site-data (the single source for BlogPosting keywords)
 for (const e of data.essays) if (!Array.isArray(e.keywords) || e.keywords.length === 0) issues.push(`site-data essay has no keywords: ${e.slug}`);
 
+// 2b2. every essay has a search title and links to other essays that exist
+for (const e of data.essays) {
+  if (!e.searchTitle) issues.push(`site-data essay has no searchTitle: ${e.slug}`);
+  if (!Array.isArray(e.related) || e.related.length === 0) issues.push(`site-data essay has no related essays: ${e.slug}`);
+  else for (const s of e.related) if (s === e.slug || !dataSlugs.has(s)) issues.push(`bad related essay in ${e.slug}: ${s}`);
+}
+
 // 2c. page lastmod must not predate the file's last commit (chrome changes count; content changes certainly do)
 for (const p of data.pages) {
   const f = p.path === '/' ? 'index.html' : p.path.slice(1) + '.html';

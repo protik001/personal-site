@@ -2,7 +2,8 @@
 
 ## To publish a new essay
 1. Write the essay HTML into `ideas/<slug>.html` (copy an existing essay as template; include the "The short version" summary block, JSON-LD with datePublished + dateModified, og:image pointing at `images/og/<slug>.png`, and the markdown/atom alternate links).
-2. Add ONE entry to `site-data.json` → `essays` array (slug, title, rowTitle, headline, pillar, pillarColor, pillarLabel, readTime, dates, description, llmsTitle, llmsDesc, keywords).
+2. Add ONE entry to `site-data.json` → `essays` array (slug, title, rowTitle, headline, searchTitle, related, pillar, pillarColor, pillarLabel, readTime, dates, description, llmsTitle, llmsDesc, keywords).
+   `searchTitle` is the page `<title>`, shown in search results: say plainly what the essay is about. `related` lists the slugs of about three essays for its "Read next" block.
 3. Run: `python3 scripts/gen-og.py` (creates the OG card)
 4. Run: `node build.js` (regenerates llms.txt, sitemap, feed, ideas list, homepage latest, schema)
 5. Run: `node check.js` (must print ALL CHECKS PASS)
@@ -19,7 +20,7 @@ One self-contained file with its own look: no shared nav, footer, fonts or analy
 The text file at the root with a 32-character name is the site's IndexNow key. It lets anyone who maintains the site tell Bing and others about changed pages (POST the URLs to `api.indexnow.org/indexnow`). Keep it there.
 
 ## Never hand-edit
-llms.txt essay list, sitemap.website.xml, feed.xml, the BUILD:-marked zones in ideas.html / index.html, the `twitter:` meta tags (mirrored from `og:`), protik-roychowdhury-onepager.pdf — build.js / gen-onepager.py own these and will overwrite.
+llms.txt essay list, sitemap.website.xml, feed.xml, the BUILD:-marked zones in ideas.html / index.html, the essays' `<title>` and `BUILD:RELATED` zones, the `twitter:` meta tags (mirrored from `og:`), protik-roychowdhury-onepager.pdf — build.js / gen-onepager.py own these and will overwrite.
 
 ## Deploy facts
 - This folder IS the git clone of `protik001/personal-site` (since 17 Sep 2026). Cloudflare Workers Builds deploys `main`.

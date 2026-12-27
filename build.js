@@ -6,6 +6,7 @@
  *              shared chrome (nav / footer / font links / shared script) on every page
  *              from templates/, ideas.html rows + Blog schema,
  *              index.html "Latest thinking", canonical Person JSON-LD on all main pages,
+ *              each essay's <title> and "Read next" links (searchTitle, related),
  *              twitter: card tags (mirrored from each page's og: tags).
  * Not here: the one-pager PDF — scripts/gen-onepager.py (check.js flags it when stale).
  * Never touches: essay body HTML, page copy, styles.
@@ -256,6 +257,30 @@ const fillZone = (src, name, body, file) => {
     fs.writeFileSync(f, src);
   }
   console.log(`essay BlogPosting synced (dates, keywords) on ${n} essays`);
+}
+
+// ---------- essays: <title> and the "Read next" block from site-data ----------
+{
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const bySlug = new Map(data.essays.map(e => [e.slug, e]));
+  for (const e of data.essays) {
+    const f = `ideas/${e.slug}.html`;
+    let src = fs.readFileSync(f, 'utf8');
+    src = src.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(e.searchTitle)} | Protik Roychowdhury</title>`);
+    const links = e.related.map(s => {
+      if (!bySlug.has(s)) throw new Error(`${e.slug}: related essay ${s} is not in site-data.json`);
+      return `            <li><a href="/ideas/${s}">${esc(bySlug.get(s).searchTitle)}</a></li>`;
+    }).join('\n');
+    src = fillZone(src, 'RELATED', `        <div class="article-note">
+          <p><strong>Read next</strong></p>
+          <ul>
+${links}
+          </ul>
+          <p>Written by Protik Roychowdhury. Read more <a href="/about">about me</a>, or <a href="https://www.linkedin.com/in/protik001" target="_blank" rel="noopener">follow me on LinkedIn</a>.</p>
+        </div>`, f);
+    fs.writeFileSync(f, src);
+  }
+  console.log(`essay titles and related links written on ${data.essays.length} essays`);
 }
 
 // ---------- _worker.js: markdown nav list from site-data pages ----------
