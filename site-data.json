@@ -51,7 +51,7 @@
       "name": "Intellect",
       "url": "https://intellect.co"
     },
-    "description": "Protik Roychowdhury is VP Product at Intellect, a regulated enterprise SaaS platform in workforce mental health (4.5M+ covered lives, $20M+ ARR), where he leads a team of 20+. Previously Principal PM at Grab, leading Growth, Engagement & Loyalty for the consumer experience, and first PM for Rentals at Ola. Three-time founder, one exit. Author of three papers on AI safety and LLM evaluation. Singapore.",
+    "description": "Protik Roychowdhury is VP Product at Intellect, a regulated enterprise SaaS platform in workforce mental health (4.5M+ covered lives, $25M+ ARR), where he leads a team of 20+. Previously Principal PM at Grab, leading Growth, Engagement & Loyalty for the consumer experience, and first PM for Rentals at Ola. Three-time founder, one exit. Author of three papers on AI safety and LLM evaluation. Singapore.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Singapore",
@@ -100,7 +100,7 @@
         "@type": "Occupation",
         "name": "VP Product",
         "startDate": "2022-01",
-        "description": "Leading product, design, content, localisation, and AI for a regulated, multi-tenant enterprise SaaS platform in workforce mental health: 4.5M+ covered lives, $20M+ ARR, team grown from 3 to 20+.",
+        "description": "Leading product, design, content, localisation, and AI for a regulated, multi-tenant enterprise SaaS platform in workforce mental health: 4.5M+ covered lives, $25M+ ARR, team grown from 3 to 20+.",
         "occupationLocation": {
           "@type": "Place",
           "name": "Singapore"
@@ -331,10 +331,10 @@
     },
     {
       "slug": "pivoting-to-enterprise-saas",
-      "title": "From consumer app to $20M enterprise ARR",
-      "rowTitle": "From consumer app to $20M enterprise ARR",
-      "headline": "From consumer app to $20M enterprise ARR",
-      "searchTitle": "From Consumer App to $20M Enterprise ARR",
+      "title": "From consumer app to $25M enterprise ARR",
+      "rowTitle": "From consumer app to $25M enterprise ARR",
+      "headline": "From consumer app to $25M enterprise ARR",
+      "searchTitle": "From Consumer App to $25M Enterprise ARR",
       "related": [
         "shipping-ai-in-regulated-industries",
         "the-roi-of-care",
@@ -345,9 +345,9 @@
       "pillarLabel": "Enterprise SaaS",
       "readTime": "8 min",
       "datePublished": "2026-06-15",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-27",
       "description": "How Intellect pivoted from a consumer mental-health app to a B2B2C enterprise SaaS platform — multi-tenancy, configurable compliance, enterprise billing, and the buyer-versus-user tension, told by the VP Product who ran the platform.",
-      "llmsTitle": "From consumer app to $20M enterprise ARR",
+      "llmsTitle": "From consumer app to $25M enterprise ARR",
       "llmsDesc": "What a consumer-to-enterprise pivot actually costs — multi-tenancy, enterprise billing, configurable compliance, and the art of serving a buyer and a user who must never find out about each other.",
       "keywords": [
         "Enterprise SaaS",
@@ -819,7 +819,7 @@
       {
         "role": "Intellect — VP Product",
         "years": "2022–present",
-        "text": "Leads product, design, content, localisation, and AI for a regulated, multi-tenant enterprise SaaS platform in workforce mental health: 4.5M+ covered lives across APAC, ANZ, China, and Latam. Team grown from 3 to 20+. Led the product side of the consumer-to-B2B2C pivot that took enterprise revenue to $20M+ ARR. Shipped GenAI for triage, a chat companion, session preparation, and treatment formatting."
+        "text": "Leads product, design, content, localisation, and AI for a regulated, multi-tenant enterprise SaaS platform in workforce mental health: 4.5M+ covered lives across APAC, ANZ, China, and Latam. Team grown from 3 to 20+. Led the product side of the consumer-to-B2B2C pivot that took enterprise revenue to $25M+ ARR. Shipped GenAI for triage, a chat companion, session preparation, and treatment formatting."
       },
       {
         "role": "Grab — Principal Product Manager",
