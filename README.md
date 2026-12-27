@@ -13,6 +13,9 @@ Edit `person` in `site-data.json`, run `node build.js` — it updates the schema
 Then run `python3 scripts/gen-onepager.py` (needs `pip install reportlab`): it rebuilds the speaker one-pager PDF from `person.description` + `onepager` and refreshes it inside `press-kit.zip`. `check.js` fails while the PDF is stale.
 Page copy and `press-kit.zip` → `bios.txt` are hand-written: search them for the old figure too.
 
+## The page at /everyone
+One self-contained file with its own look: no shared nav, footer, fonts or analytics. Its parts are in `templates/everyone/`. Edit those, then run `node templates/everyone/build.js .` to rewrite `everyone.html`. It has its own Content-Security-Policy in `_worker.js` (`CSP_EVERYONE`), because its fonts are `data:` URLs and its worker comes from a blob.
+
 ## Never hand-edit
 llms.txt essay list, sitemap.website.xml, feed.xml, the BUILD:-marked zones in ideas.html / index.html, the `twitter:` meta tags (mirrored from `og:`), protik-roychowdhury-onepager.pdf — build.js / gen-onepager.py own these and will overwrite.
 

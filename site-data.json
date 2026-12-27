@@ -682,6 +682,13 @@
       "changefreq": "monthly",
       "priority": "0.7",
       "title": "Coaching"
+    },
+    {
+      "path": "/everyone",
+      "lastmod": "2026-12-27",
+      "changefreq": "yearly",
+      "priority": "0.5",
+      "title": "Everyone (one light for every person ever born)"
     }
   ],
   "positions": [

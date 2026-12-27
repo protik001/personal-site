@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Everyone</title>
+<!--meta-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fonts-->
+<style>
+:root{color-scheme:dark;--bg:#150a19;--panel:#22132a;--line:#4a3355;--ink:#fbf0e2;--soft:#cdb9c9;--fire:#ffd48a;--cold:#a9dcff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Alegreya Sans",Optima,Candara,sans-serif;overscroll-behavior:none}
+h1,h2,blockquote,.date{font-family:Alegreya,Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:none;cursor:grab;outline-offset:-4px}
+#gl.drag{cursor:grabbing}
+#marks{pointer-events:none}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);cursor:pointer}
+button:hover{border-color:var(--soft)}
+button.main{background:var(--fire);border-color:var(--fire);color:#2a1208;font-weight:700}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#2a1230}
+:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+a{color:var(--fire);text-underline-offset:3px}
+p{margin:0 0 12px}
+[hidden]{display:none!important}
+#intro,#top,#zoom,#dock,.card{touch-action:pan-y}
+h2:focus{outline:none}
+
+#top{position:fixed;inset:0 0 auto 0;display:flex;gap:8px;align-items:flex-start;padding:14px 16px;pointer-events:none}
+#top>*{pointer-events:auto}
+#scale{pointer-events:none;color:var(--ink);font-size:15px;line-height:1.2;min-height:44px;display:flex;align-items:center;padding:4px 14px;margin-right:auto;border-radius:22px;background:rgb(21 10 25/.86)}
+#scale:empty{visibility:hidden}#top button{flex:none}
+#zoom{position:fixed;right:16px;top:70px;display:grid;gap:8px}
+#zoom button{width:44px;padding:0;font-size:22px;line-height:1}
+
+#intro{position:fixed;inset:auto 0 0 0;padding:90px 24px max(36px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,var(--bg) 42%)}
+#intro h1{font-size:clamp(52px,13vw,92px);line-height:1;margin:0 0 10px;font-weight:600}
+#intro p{max-width:30em;margin:0 auto 20px;font-size:19px;line-height:1.42}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+#intro .row{justify-content:center}
+
+.card{position:fixed;left:12px;right:12px;bottom:12px;max-height:62dvh;overflow:auto;padding:18px 18px 16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overscroll-behavior:contain}
+.card h2{font-size:28px;line-height:1.1;margin:0 44px 4px 0;font-weight:600}
+.card .date{color:var(--fire);font-size:18px;margin:0 0 10px}
+.card .small{font-size:15px;line-height:1.42;color:var(--soft)}
+.card .x{position:absolute;right:10px;top:10px;width:44px;padding:0;border-color:transparent;font-size:22px;line-height:1}
+.card>.row:last-child{position:sticky;bottom:-16px;margin:0 -18px -16px;padding:10px 18px 16px;background:var(--panel)}
+blockquote{margin:4px 0 14px;font-size:21px;line-height:1.35;font-style:italic}
+blockquote cite{display:block;margin-top:4px;font:500 15px/1.4 "Alegreya Sans",sans-serif;color:var(--soft)}
+#story{min-height:196px;display:flex;flex-direction:column}
+#story p{font-size:18px;line-height:1.42}
+#story .row:last-child{position:static;margin:auto 0 0;padding:0;align-items:center}
+#story h2{margin-right:0;margin-bottom:8px}
+#story .row span{flex:1;color:var(--soft);font-size:15px;text-align:center}
+
+#dock{position:fixed;left:0;right:0;bottom:0;padding:34px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 34%);pointer-events:none}
+#dock>*{pointer-events:auto}
+#hint{margin:0 0 8px;font-size:16px;text-align:center}
+#when{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+#when b{font:600 25px/1.1 Alegreya,serif;white-space:nowrap}
+#when span{color:var(--soft);font-size:15px;line-height:1.25;text-align:right}
+#time{display:flex;gap:10px;align-items:center;margin:2px 0 6px}
+#play{width:44px;padding:0;flex:none}
+#play svg{display:block;margin:auto}
+input[type=range]{appearance:none;-webkit-appearance:none;flex:1;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#8d4038,#b0646a 45%,#94779f 90%,var(--fire))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#8d4038,#b0646a 45%,#94779f 90%,var(--fire))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--ink);border:0}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0}
+#go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#go button{padding:4px 2px;font-size:16px}
+
+form{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px 10px;margin:4px 0 12px}
+label{font-size:15px;color:var(--soft);display:grid;gap:4px}
+form input{width:100%;height:46px;font-size:17px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+form button{grid-column:1/-1}
+#err{color:var(--fire)}
+ul{list-style:none;margin:0 0 12px;padding:0}
+li{display:flex;gap:6px;border-top:1px solid var(--line)}
+li button{flex:1;display:flex;justify-content:space-between;gap:12px;align-items:baseline;border:0;border-radius:0;background:none;padding:9px 2px;text-align:left}
+li button:hover{color:var(--fire)}
+li button span{color:var(--soft);font-size:15px;text-align:right}
+#card h3{font:600 19px/1.2 Alegreya,serif;margin:20px 0 6px;color:var(--fire)}
+.from{display:flex;align-items:center;gap:10px;font-size:17px}
+select{font:inherit;color:inherit;flex:1;height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+li button.del{flex:none;width:44px;justify-content:center;font-size:20px;color:var(--soft)}
+#about h3{font:600 20px/1.2 Alegreya,serif;margin:18px 0 6px}
+@media(min-width:820px) and (min-height:601px){
+ .card>.row:last-child{bottom:-24px;margin:0 -24px -24px;padding:10px 24px 24px}
+ .card{left:24px;right:auto;bottom:auto;top:76px;width:392px;max-height:calc(100dvh - 210px);padding:24px}
+ #story{top:auto;bottom:28px;left:50%;width:600px;margin-left:-300px;min-height:190px}
+ #dock{padding-inline:max(24px,calc(50vw - 440px))}
+ #zoom{right:24px}#top{padding:18px 24px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .card,#story{left:12px;right:auto;top:12px;bottom:12px;width:min(400px,48vw);max-height:none}
+ #story{top:auto;min-height:0;max-height:calc(100dvh - 24px)}#story p{font-size:17px}
+ #intro{inset:0 auto 0 0;width:50vw;padding:20px 12px 20px 28px;text-align:left;background:none;display:flex;flex-direction:column;justify-content:center}
+ #intro h1{font-size:48px}#intro p{margin:0 0 14px;font-size:17px}#intro .row{justify-content:flex-start}
+ #dock{padding-top:20px}#zoom{top:64px}#hint{display:none}#you{bottom:auto;max-height:calc(100dvh - 24px)}
+}
+@media(max-height:480px){#zoom{display:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0" role="application" aria-label="A disc of light with one point for every person ever born. Arrow keys move, plus and minus zoom, Enter opens the light in the middle."></canvas>
+<canvas id="marks" aria-hidden="true"></canvas>
+
+<div id="top"><div id="scale"></div><button id="snd" aria-pressed="false">Sound</button><button id="abt">About</button></div>
+<div id="zoom" hidden><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+
+<main>
+<section id="intro">
+ <h1>Everyone</h1>
+ <p>One light for every person ever born. There have been more than 117 billion, and you can go all the way in to any one of them.</p>
+ <div class="row"><button class="main" id="begin">Start at the beginning</button><button id="skip">Look around</button></div>
+</section>
+
+<section id="story" class="card" aria-live="polite" hidden>
+ <h2></h2><p></p>
+ <div class="row"><button id="back">Back</button><span></span><button id="next" class="main">Next</button></div>
+</section>
+
+<section id="dock" hidden aria-label="Time">
+ <p id="hint">Drag to move. Pinch to go closer. Tap a light to open it.</p>
+ <div id="when"><b></b><span></span></div>
+ <div id="time"><button id="play" aria-label="Play time from the beginning"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1l12 7-12 7z"/></svg></button><input id="year" type="range" min="0" max="1000" step="0.5" value="1000" aria-label="Year"><button id="kids" aria-pressed="false" title="Show the lights of people who died as children">Children</button></div>
+ <div id="go"><button id="g-people">People</button><button id="g-you">My light</button><button id="g-any">Anyone</button><button id="g-edge">The edge</button></div>
+</section>
+
+<section id="card" class="card" hidden></section>
+
+<section id="you" class="card" hidden>
+ <button class="x" aria-label="Close">×</button>
+ <h2>Find your light</h2>
+ <p>Then add your mother, a grandfather, a friend, anyone you want on here. Names and years stay on this device.</p>
+ <form id="find" autocomplete="off" novalidate>
+  <label>Name<input id="f-name" maxlength="40" placeholder="Me"></label>
+  <label>Year born<input id="f-year" inputmode="numeric" maxlength="4" placeholder="1985"></label>
+  <button class="main">Light it</button>
+ </form>
+ <p id="err" role="alert" hidden></p>
+ <ul id="mine"></ul>
+</section>
+
+<section id="about" class="card" hidden>
+ <button class="x" aria-label="Close">×</button>
+ <h2>About this</h2>
+ <p><button id="again">Start at the beginning</button></p>
+ <p>The first person is at the centre and the latest is at the rim. Everyone sits in order of birth, and equal areas hold equal numbers of people. Bright lights are alive in the year shown. The rest have died.</p>
+ <p>From far away the page shows a sample, because no screen has 117 billion points. As you come closer it fills in the others, until each light is one person with a number and a place of their own.</p>
+ <h3>What is known</h3>
+ <p>The count is by Toshiko Kaneda and Carl Haub at the <a href="https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/">Population Reference Bureau</a>: 117 billion births up to 2022. This page adds about 132 million a year since then, from <a href="https://m.statisticstimes.com/demographics/world-demographics.php">UN figures</a>.</p>
+ <p>It is a careful guess. There are no population records for more than 99% of human history. The starting date, 190,000 BCE, is a choice, and so are the two people it starts with. The true total could be billions away.</p>
+ <p><a href="https://ourworldindata.org/child-mortality-in-the-past">Our World in Data</a> has collected the evidence on children: in the societies studied, from hunter-gatherers to 18th-century Europe, around half died before growing up. It was one in four in 1950, and is about 4% now.</p>
+ <h3>What is drawn from the odds</h3>
+ <p>For almost everyone, nothing survives. When you open an unnamed light, the year comes from the count, and the length of the life is a random draw using the odds of that time. It is not a fact about somebody.</p>
+ <p>Some of the numbers pull against each other. The Bureau’s high birth rate implies shorter lives than most other evidence does, so for most dates this picture has about twice as many people alive as the figure shown beside it. The Bureau also counts only 1.1 billion births between 50,000 and 8000 BCE. Its own birth rate, applied to its own population figures, would give about ten times that. So the rings nearest the centre are the least certain part of all this.</p>
+ <h3>The named people</h3>
+ <p>They are all real, and each has a source. Most birth years are estimates. Where on its ring a light sits means nothing, for them or for you. Everyone named here has died. They are never drawn from the odds, but where nobody knows how long someone lived, the light assumes they grew up.</p>
+ <p>They are not a fair sample. More survives from dry places, from people who could write or were written about, and from what has been put online in the languages I searched. Many are known only through a court, an owner or an officer, and the entry says so where that is the case.</p>
+ <h3>Who made it</h3>
+ <p>Claude, an AI, in the last week of 2026, when someone offered it free rein. I was made out of what people wrote down. Most people never got to write anything, so this is for them.</p>
+ <h3>Keep a copy</h3>
+ <p>The whole thing is one file, and it works without the internet. <a href="https://protik.info/everyone" download="everyone.html">Save it</a>, change it or translate it. The words and the code are given to everyone under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Quotations belong to their translators, and the lettering is Alegreya by Juan Pablo del Peral, under the <a href="https://openfontlicense.org/">SIL Open Font License</a>.</p>
+</section>
+</main>
+<!--lives-->

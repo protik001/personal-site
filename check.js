@@ -207,6 +207,10 @@ async function checkWorker() {
       if (!directive(d).includes(m[1])) issues.push(`${f}: ${m[1]} is not in the CSP ${d} (add it in _worker.js)`);
     }
   }
+  // /everyone carries its fonts and its worker inside itself, so it alone needs two more sources
+  const own = String((await get('/everyone')).headers.get('Content-Security-Policy') || '');
+  if (!/font-src [^;]*data:/.test(own) || !own.includes('worker-src blob:')) issues.push('_worker.js: /everyone needs font-src data: and worker-src blob:');
+  if (/font-src [^;]*data:/.test(csp)) issues.push('_worker.js: the /everyone CSP leaks onto other pages');
   for (const [from, to] of [['http://www.protik.info/blog/?ref=x', `${SITE}/ideas?ref=x`], ['/speaking', `${SITE}/media`], ['/about-me', `${SITE}/about`], ['http://protik.info/about', `${SITE}/about`]]) {
     const r = await get(from);
     if (r.status !== 301 || r.headers.get('Location') !== to) issues.push(`_worker.js: ${from} gave ${r.status} ${r.headers.get('Location')} (want 301 ${to})`);

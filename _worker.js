@@ -157,6 +157,10 @@ const CSP = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+// /everyone is a single self-contained file: its fonts are data: URLs and its background worker is
+// built from a blob. Only that page gets the two extra sources.
+const CSP_EVERYONE = CSP.replace("font-src 'self'", "font-src 'self' data:") + '; worker-src blob:';
+
 const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000',
   'Content-Security-Policy': CSP,
@@ -166,9 +170,10 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 
-function withSecurityHeaders(response) {
+function withSecurityHeaders(response, pathname = '') {
   const r = new Response(response.body, response);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) r.headers.set(k, v);
+  if (pathname === '/everyone') r.headers.set('Content-Security-Policy', CSP_EVERYONE);
   return r;
 }
 
@@ -204,7 +209,7 @@ export default {
     }
 
     // 3. Pass everything else through via ASSETS binding (not fetch, which loops through Cloudflare)
-    const res = withSecurityHeaders(await env.ASSETS.fetch(request));
+    const res = withSecurityHeaders(await env.ASSETS.fetch(request), url.pathname);
     // Every HTML page has a markdown twin at the same URL, so caches must key on Accept
     if ((res.headers.get('Content-Type') || '').includes('text/html')) res.headers.append('Vary', 'Accept');
     logAiCrawl(request, env, ctx, res.status, 'html');
@@ -276,6 +281,7 @@ async function handleMarkdownRequest(url, env) {
   parts.push('- [Contact](https://protik.info/contact)');
   parts.push('- [Press Kit](https://protik.info/press)');
   parts.push('- [Coaching](https://protik.info/coaching)');
+  parts.push('- [Everyone (one light for every person ever born)](https://protik.info/everyone)');
   parts.push('- [LLM Context](https://protik.info/llms.txt)');
   // /BUILD:WORKER-NAV
 
