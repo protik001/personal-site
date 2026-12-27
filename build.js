@@ -46,6 +46,11 @@ const monYear = d => `${MONTHS[parseInt(d.slice(5, 7), 10)]} ${d.slice(0, 4)}`;
   for (const p of data.pages) {
     urls.push(`  <url>\n    <loc>${SITE}${p.path === '/' ? '/' : p.path}</loc>\n    <lastmod>${p.lastmod}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`);
   }
+  // the people on /everyone each have a page, written by templates/everyone/build.js; they date from the same change
+  const everyone = data.pages.find(p => p.path === '/everyone');
+  for (const f of fs.readdirSync('everyone').filter(f => f.endsWith('.html')).sort()) {
+    urls.push(`  <url>\n    <loc>${SITE}/everyone/${f.slice(0, -5)}</loc>\n    <lastmod>${everyone.lastmod}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.4</priority>\n  </url>`);
+  }
   for (const e of essays) {
     urls.push(`  <url>\n    <loc>${SITE}/ideas/${e.slug}</loc>\n    <lastmod>${e.dateModified}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.7</priority>\n  </url>`);
   }

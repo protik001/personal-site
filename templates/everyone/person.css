@@ -1,0 +1,18 @@
+:root{color-scheme:dark;--bg:#150a19;--line:#4a3355;--ink:#fbf0e2;--soft:#cdb9c9;--fire:#ffd48a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.55 "Alegreya Sans",Optima,Candara,sans-serif}
+.sky{display:grid;place-items:center;height:38vh;min-height:200px;max-height:380px;background:linear-gradient(transparent 55%,var(--bg)),url(field.jpg) center/cover;text-decoration:none}
+.sky i{display:block;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:radial-gradient(circle,#fff6e6 0,rgba(255,190,130,.75) 12%,rgba(255,150,100,.22) 34%,transparent 62%)}
+main{max-width:36em;margin:0 auto;padding:4px 24px 56px}
+h1,blockquote,.date{font-family:Alegreya,Georgia,serif}
+h1{font-size:clamp(38px,9vw,56px);line-height:1.08;font-weight:600;margin:0 0 8px;text-wrap:balance}
+.date{color:var(--fire);font-size:20px;line-height:1.35;margin:0 0 18px}
+p{margin:0 0 16px}
+blockquote{margin:24px 0;font-size:26px;line-height:1.35;font-style:italic}
+cite{display:block;margin-top:6px;font:500 16px/1.4 "Alegreya Sans",sans-serif;color:var(--soft)}
+.small{font-size:16px;line-height:1.5;color:var(--soft)}
+a{color:var(--fire);text-underline-offset:3px}
+.go{display:inline-block;margin:10px 0 22px;padding:11px 22px;border-radius:26px;background:var(--fire);color:#2a1208;font-weight:700;text-decoration:none}
+nav{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+nav a{display:block;padding:4px 0;text-decoration:none}nav a:last-child{text-align:right}nav span{display:block;font-size:15px;color:var(--soft)}
+:focus-visible{outline:2px solid var(--fire);outline-offset:3px}

@@ -58,18 +58,21 @@ h2:focus{outline:none}
 #zoom{position:fixed;right:16px;top:70px;display:grid;gap:8px}
 #zoom button{width:44px;padding:0;font-size:22px;line-height:1}
 
-#intro{position:fixed;inset:auto 0 0 0;padding:90px 24px max(36px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,var(--bg) 42%)}
+#intro{position:fixed;inset:auto 0 0 0;padding:90px 24px max(18px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,var(--bg) 42%)}
 #intro h1{font-size:clamp(52px,13vw,92px);line-height:1;margin:0 0 10px;font-weight:600}
 #intro p{max-width:30em;margin:0 auto 12px;font-size:19px;line-height:1.42;text-wrap:balance}
 #intro .row{margin-top:20px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 #intro .row{justify-content:center}
+#daily{margin-top:8px;border-color:transparent;background:none}#daily span{color:var(--fire);text-decoration:underline;text-underline-offset:3px}
 
 .card{position:fixed;left:12px;right:12px;bottom:12px;max-height:62dvh;overflow:auto;padding:18px 18px 16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overscroll-behavior:contain}
 .card h2{font-size:28px;line-height:1.1;margin:0 44px 4px 0;font-weight:600}
 .card .date{color:var(--fire);font-size:18px;margin:0 0 10px}
 .card .small{font-size:15px;line-height:1.42;color:var(--soft)}
 .card .x{position:absolute;right:10px;top:10px;width:44px;padding:0;border-color:transparent;font-size:22px;line-height:1}
+.card .send{right:56px}.card .send svg{display:block;margin:auto}.card:has(.send) h2{margin-right:92px}
+.card .wide{width:100%;margin:2px 0 14px}.card img{display:block;width:auto;max-width:100%;max-height:38dvh;margin:0 auto 14px;border-radius:10px}
 .card>.row:last-child{position:sticky;bottom:-16px;margin:0 -18px -16px;padding:10px 18px 16px;background:var(--panel)}
 blockquote{margin:4px 0 14px;font-size:21px;line-height:1.35;font-style:italic}
 blockquote cite{display:block;margin-top:4px;font:500 15px/1.4 "Alegreya Sans",sans-serif;color:var(--soft)}
@@ -122,11 +125,11 @@ li button.del{flex:none;width:44px;justify-content:center;font-size:20px;color:v
  .card,#story{left:12px;right:auto;top:12px;bottom:12px;width:min(400px,48vw);max-height:none}
  #story{top:auto;min-height:0;max-height:calc(100dvh - 24px)}#story p{font-size:17px}
  #intro{inset:0 auto 0 0;width:50vw;padding:20px 32px 20px 28px;text-align:left;background:none;display:flex;flex-direction:column;justify-content:center}
- #intro h1{font-size:48px}#intro p{margin:0 0 14px;font-size:17px}#intro .row{justify-content:flex-start}
+ #intro h1{font-size:48px}#intro p{margin:0 0 14px;font-size:17px}#intro .row{justify-content:flex-start}#daily{align-self:flex-start;margin-left:-14px}
  #dock{padding-top:20px}#zoom{top:64px}#hint{display:none}#you{bottom:auto;max-height:calc(100dvh - 24px)}
 }
 @media(orientation:portrait) and (max-height:640px){
- #intro{padding:70px 16px 20px}#intro h1{font-size:44px;margin-bottom:6px}#intro p{font-size:17px;line-height:1.36;margin-bottom:8px}#intro .row{margin-top:14px;gap:8px}#intro .row button{padding-inline:11px;font-size:16px}
+ #intro{padding:70px 16px 8px}#intro h1{font-size:44px;margin-bottom:6px}#intro p{font-size:17px;line-height:1.36;margin-bottom:8px}#intro .row{margin-top:14px;gap:8px}#intro .row button{padding-inline:11px;font-size:16px}
 }
 @media(max-height:480px){#zoom{display:none}}
 </style>
@@ -148,6 +151,7 @@ html,body{height:auto;overflow:auto}canvas,#top,#dock,#zoom,#story,#you,#card,.x
  <p>One light for every person ever born. There have been more than 117 billion.</p>
  <p>The first people are at the centre, the newest at the rim. The bright ones are alive today. Up close, each light is one person.</p>
  <div class="row"><button class="main" id="begin">Start at the beginning</button><button id="skip">Look around</button></div>
+ <button id="daily">Today’s person: <span></span></button>
 </section>
 
 <section id="story" class="card" aria-live="polite" hidden>
@@ -167,7 +171,7 @@ html,body{height:auto;overflow:auto}canvas,#top,#dock,#zoom,#story,#you,#card,.x
 <section id="you" class="card" hidden>
  <button class="x" aria-label="Close">×</button>
  <h2>Find your light</h2>
- <p>Then add your mother, a grandfather, a friend, anyone you want on here. Names and years stay on this device.</p>
+ <p>Then add your mother, a grandfather, a friend, anyone you want on here. Names and years stay on this device unless you choose to send a picture.</p>
  <form id="find" autocomplete="off" novalidate>
   <label>Name<input id="f-name" maxlength="40" placeholder="Me"></label>
   <label>Year born<input id="f-year" inputmode="numeric" maxlength="4" placeholder="1985"></label>
@@ -201,564 +205,564 @@ html,body{height:auto;overflow:auto}canvas,#top,#dock,#zoom,#story,#you,#card,.x
 </main>
 <section id="lives" hidden>
 <h2>People who left a trace</h2>
-<h3>Mtoto</h3>
+<h3><a href="https://protik.info/everyone/mtoto">Mtoto</a></h3>
 <p>Panga ya Saidi cave, Kenya. About 78,000 years ago.</p>
 <p>A child of two and a half or three was laid on the right side in a shallow grave at the mouth of a cave, with the knees drawn up. The body seems to have been tightly wrapped. The head may have rested on something like a pillow.</p>
 <p>Mtoto is a nickname from the archaeologists, and means child in Swahili. The sources do not say whether it was a girl or a boy. The pillow would have rotted, so it is only inferred.</p>
 <p>Sources: <a href="https://www.mpg.de/16809187/oldest-human-burial-in-africa">Max Planck Society</a>, <a href="https://www.mpg.de/16810984/the-oldest-human-burial-in-africa">Max Planck, in German</a></p>
-<h3>A hand on a wall</h3>
+<h3><a href="https://protik.info/everyone/hand">A hand on a wall</a></h3>
 <p>Muna island, Indonesia. At least 67,800 years ago.</p>
 <p>Someone held a hand flat against a cave wall and blew pigment around it. Then they took the hand away. The outline is still there.</p>
 <p>The date is a minimum, taken from minerals that formed over the paint, and some researchers question the method. It isn’t certain that the hand belonged to our own species, though the people who dated it think so.</p>
 <p>Sources: <a href="https://en.wikipedia.org/wiki/Liang_Metanduno">Liang Metanduno</a>, <a href="https://www.smithsonianmag.com/smart-news/can-you-see-the-faded-outline-of-a-hand-archaeologists-say-this-67800-year-old-stencil-may-be-the-worlds-oldest-known-rock-art-180988054/">Smithsonian</a></p>
-<h3>Someone carrying a child</h3>
+<h3><a href="https://protik.info/everyone/walker">Someone carrying a child</a></h3>
 <p>White Sands, New Mexico. More than 10,000 years ago.</p>
 <p>They walked fast across wet mud for at least a kilometre and a half with a toddler, perhaps on the left hip, and put the child down once or twice. Hours later, probably the same person came back, apparently without the child. A mammoth had crossed the tracks in between.</p>
 <p>“An adolescent or small adult female made two trips separated by at least several hours” (Bennett and others, 2020)</p>
 <p>That it was a woman is inferred from foot size, and it may have been a teenage boy. Where the child was taken is not known.</p>
 <p>Sources: <a href="https://www.npshistory.com/publications/whsa/qsr-v249-2020.pdf">The 2020 study</a>, <a href="https://news.cornell.edu/node/320244">Cornell</a></p>
-<h3>Someone with three drilled teeth</h3>
+<h3><a href="https://protik.info/everyone/mehrgarh">Someone with three drilled teeth</a></h3>
 <p>Mehrgarh, Balochistan, Pakistan. Between 9,000 and 7,500 years ago.</p>
 <p>This person lived in a farming village at Mehrgarh. Someone there drilled holes in the teeth of living people with a flint point, and drilled three of this person’s. The teeth had gone on being worn down by chewing afterwards.</p>
 <p>Nobody knows what the drilling was for. The wear was seen across the group, and may not have been found on all three of these teeth.</p>
 <p>Sources: <a href="https://www.sciencenews.org/article/mystery-drilling-ancient-teeth-endured-dental-procedures">Science News</a></p>
-<h3>Merer</h3>
+<h3><a href="https://protik.info/everyone/merer">Merer</a></h3>
 <p>Tura and Giza, Egypt. Logbook from about 2560 BCE.</p>
 <p>Merer led about forty men who moved limestone down the Nile by boat to Giza, where the Great Pyramid was being built. He kept a daily log of it. Most entries are about hauling stones and where the crew slept.</p>
 <p>“Inspector Merer spends the day with his phyle hauling stones in Tura South; spends the night at Tura South.” (translated in Tallet, 2017)</p>
 <p>His age is a guess. The log does not say what the stone was for. The pyramid’s casing is the likely answer.</p>
 <p>Sources: <a href="https://www.orient-mediterranee.com/wp-content/uploads/2022/04/1705_tallet.pdf">Pierre Tallet, 2017</a></p>
-<h3>Nenu</h3>
+<h3><a href="https://protik.info/everyone/nenu">Nenu</a></h3>
 <p>Said to be from el-Rizeiqat, Egypt. Stone from about 2070 BCE.</p>
 <p>Nenu was a Nubian archer living in Egypt. On his painted stone he stands with his Egyptian wife, Sekhathor, who wears a white Egyptian dress. He, their son and their daughter wear Nubian clothes. A servant is there too, and so are his hunting dogs.</p>
 <p>The stone was bought from a dealer in Luxor in 1903, so where it was found is hearsay. His age is a guess.</p>
 <p>Sources: <a href="https://www.metmuseum.org/art/collection/search/680562">Metropolitan Museum</a>, <a href="https://collections.mfa.org/objects/130332/stele-of-the-nubian-soldier-nenu">Museum of Fine Arts, Boston</a></p>
-<h3>The man at Balathal</h3>
+<h3><a href="https://protik.info/everyone/balathal">The man at Balathal</a></h3>
 <p>Balathal, Rajasthan, India. Buried between 2500 and 2000 BCE.</p>
 <p>He was about thirty-seven. He had lost most of his upper teeth, and the bones of his face were damaged, probably by leprosy. He was buried on his left side with his knees drawn up, inside a stone enclosure layered with the ash of burned cow dung.</p>
 <p>The age could be five years out either way. The diagnosis is argued from the pattern of damage to his bones, and the infection in his shin may have had another cause.</p>
 <p>Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2682583">The 2009 study</a></p>
-<h3>Heqanakht</h3>
+<h3><a href="https://protik.info/everyone/heqanakht">Heqanakht</a></h3>
 <p>Thebes, Egypt. Letters from about 1961 to 1917 BCE.</p>
 <p>Heqanakht looked after a high official’s statue cult and the land that paid for it. In one letter he tells Merisu who is to farm the wet ground. Another lists what people are to be paid, and says that some of his household have mistreated his wife and must stop.</p>
 <p>“As for every part of our land that gets wet, you are the one who cultivates it” (to Merisu, as printed by the Metropolitan Museum)</p>
 <p>He probably wrote it himself, though other papers in the group are in other hands. Some were found still folded, tied and sealed, so perhaps nobody read them.</p>
 <p>Sources: <a href="https://www.metmuseum.org/art/collection/search/545446">Metropolitan Museum</a>, <a href="https://www.metmuseum.org/art/collection/search/545445">His letter to Merisu</a></p>
-<h3>Lamassi</h3>
+<h3><a href="https://protik.info/everyone/lamassi">Lamassi</a></h3>
 <p>Assur, Iraq. Letter from around 1860 BCE.</p>
 <p>Lamassi made textiles and sent them to her husband, Pushu-ken, a merchant, to sell. He wrote back with complaints about the cloth. She wanted to know who, exactly, was finding fault.</p>
 <p>“Who is this man who lives in your house and who is criticizing the textiles when they get to him?” (as printed in Archaeology magazine)</p>
 <p>Her letter has no date, so the one here is approximate. That she lived in Assur is inferred, and her age is a guess.</p>
 <p>Sources: <a href="https://archaeology.org/issues/november-december-2023/features/assyrian-women-of-letters/">Archaeology magazine</a></p>
-<h3>The man in burial 9</h3>
+<h3><a href="https://protik.info/everyone/manbac">The man in burial 9</a></h3>
 <p>Man Bac, Vietnam. About 4,000 years ago.</p>
 <p>He was probably born with some of the bones in his spine fused, and by his teens he was paralysed. He lived about ten more years. That was only possible because other people fed him, cleaned him and turned him, every day.</p>
 <p>“That tells us people mattered. They were valued.” (Lorna Tilley, archaeologist, to NPR)</p>
 <p>The diagnosis comes from his bones alone. Nobody knows his name or who looked after him.</p>
 <p>Sources: <a href="https://www.npr.org/sections/goatsandsoda/2020/06/17/878896381/ancient-bones-offer-clues-to-how-long-ago-humans-cared-for-the-vulnerable">NPR</a>, <a href="https://www.jstage.jst.go.jp/article/ase/117/2/117_081114/_article">The 2009 study</a></p>
-<h3>Nanni</h3>
+<h3><a href="https://protik.info/everyone/nanni">Nanni</a></h3>
 <p>Tablet found at Ur, Iraq. Letter from about 1750 BCE.</p>
 <p>Nanni paid a merchant called Ea-nasir for good copper and was offered bad copper. His messengers were sent home empty-handed. He had a complaint pressed into clay, and it has now lasted about 3,750 years.</p>
 <p>“What do you take me for, that you treat somebody like me with such contempt?” (as printed in Archaeology magazine)</p>
 <p>We only have the customers’ side.</p>
 <p>Sources: <a href="https://archaeology.org/issues/may-june-2016/collection/cuneiform-letters/the-worlds-oldest-writing/">Archaeology magazine</a>, <a href="https://www.nationalgeographic.com/history/article/ea-nasir-copper-merchant-ur">National Geographic</a></p>
-<h3>Iddin-Sin</h3>
+<h3><a href="https://protik.info/everyone/iddin-sin">Iddin-Sin</a></h3>
 <p>Babylonia, Iraq. Old Babylonian letter, nearly 4,000 years ago.</p>
 <p>Iddin-Sin wrote to his mother, Zinu, about his clothes. Other people’s got better every year, he said, and his got worse. The son of a man who worked for his own father had new things to wear.</p>
 <p>“And while his mother loved him, you do not love me.” (translation published by SOAS)</p>
 <p>He is usually called a schoolboy, but the letter doesn’t say so. Zinu’s answer is not known.</p>
 <p>Sources: <a href="https://www.soas.ac.uk/baplar/recordings/old-babylonian-letter-school-boy-his-mother">SOAS, University of London</a></p>
-<h3>The Egtved Girl</h3>
+<h3><a href="https://protik.info/everyone/egtved">The Egtved Girl</a></h3>
 <p>Egtved, Denmark. Buried in 1370 BCE.</p>
 <p>She was sixteen to eighteen. She was buried in summer in a short tunic and a skirt made of cords, with a bark bucket of something like beer. Tree rings in her oak coffin give the year.</p>
 <p>Her hair and teeth were first read as those of a traveller from far away. Other scientists say farm lime skewed the result and she may have been local. It isn’t settled.</p>
 <p>Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4440039">The 2015 study</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6415960">The 2019 challenge</a></p>
-<h3>Seba</h3>
+<h3><a href="https://protik.info/everyone/seba">Seba</a></h3>
 <p>Deir el-Medina, Egypt. Attendance sheet from about 1250 BCE.</p>
 <p>Seba worked on the royal tombs. A scribe kept the crew’s attendance on a slab of limestone, with a reason for each day missed. One man was carrying stones for the scribe. One was making remedies. Seba had been stung by a scorpion.</p>
 <p>His age is a guess. The slab names forty men.</p>
 <p>Sources: <a href="https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html">University of Hamburg</a></p>
-<h3>Naunakhte</h3>
+<h3><a href="https://protik.info/everyone/naunakhte">Naunakhte</a></h3>
 <p>Deir el-Medina, Egypt. Will from 1145 BCE.</p>
 <p>Naunakhte had eight children by her second husband, a workman. When she was old she made a will and left nothing to the ones who had not looked after her. One son was given a bronze washing bowl as an extra reward.</p>
 <p>Accounts differ on whether three or four children were cut out. They could still inherit from their father. Her age is an estimate.</p>
 <p>Sources: <a href="https://en.wikipedia.org/wiki/Will_of_Naunakhte">Will of Naunakhte</a>, <a href="https://en.wikipedia.org/wiki/Naunakhte">Naunakhte</a></p>
-<h3>A harvester with no cloak</h3>
+<h3><a href="https://protik.info/everyone/harvester">A harvester with no cloak</a></h3>
 <p>Mesad Hashavyahu, Israel. Petition from the 600s BCE.</p>
 <p>He was working on the harvest when a man named Hoshayahu took his cloak. He appealed to the governor on a piece of broken pottery. He was innocent, he said, and the people who had harvested beside him would say so too.</p>
 <p>“And all my fellow-workers will answer for me, those harvesting with me in the heat of the sun.” (as printed by the University of Washington)</p>
 <p>His name isn’t in what survives, and the end is broken. Scholars disagree about whether it is a letter or a legal document.</p>
 <p>Sources: <a href="https://jewishstudies.washington.edu/israel-hebrew/what-is-ostracon-biblical-archeology-ancient-justice/">University of Washington</a>, <a href="https://en.wikipedia.org/wiki/Yavne-Yam_ostracon">Yavne-Yam ostracon</a></p>
-<h3>Tamet</h3>
+<h3><a href="https://protik.info/everyone/tamet">Tamet</a></h3>
 <p>Elephantine, Egypt. Contract dated 30 October 434 BCE.</p>
 <p>Tamet was Egyptian, enslaved to a man in the Jewish garrison on Elephantine island. She had a son with Ananiah, who served Yahweh there, and became his wife. He repaired a derelict house, and by contract he gave part of it to her.</p>
 <p>Her age is a guess. The papers speak for the men who had them drawn up, and her own view of it all is not recorded.</p>
 <p>Sources: <a href="https://isaw.nyu.edu/exhibitions/wgre/highlights/transfer-of-property-from-ananiah-to-tamet-aramaic">ISAW, New York University</a></p>
-<h3>Sutanuka and Devadinna</h3>
+<h3><a href="https://protik.info/everyone/sutanuka">Sutanuka and Devadinna</a></h3>
 <p>Jogimara cave, Chhattisgarh, India. Around the 3rd century BCE.</p>
 <p>Five worn lines on a cave wall name a woman, Sutanuka, and a man, Devadinna. On the usual reading they say that he was good at making images, and that he loved her.</p>
 <p>Scholars have disagreed for over a century. He has been read as a sculptor, a painter, a copyist, an actor and a banker, and one reader thought it was an official order and no love note at all.</p>
 <p>Sources: <a href="https://puratattva.in/sitabenga-jogimara-caves-colors-of-drama/">The rival translations</a></p>
-<h3>Heifu and Jing</h3>
+<h3><a href="https://protik.info/everyone/heifu">Heifu and Jing</a></h3>
 <p>Letters found at Yunmeng, Hubei, China. Letters from about 223 BCE.</p>
 <p>They were soldiers at Huaiyang, sent to attack rebel cities. They wrote home on strips of wood to their brother Zhong and their mother, asking for money and cloth. Jing sent his regards to his wife and daughter.</p>
 <p>“Send Heifu cash, not summer clothes.” (translated in Ebrey, Zhang and Yao, Chinese Autobiographical Writing)</p>
 <p>Their ages are guesses. We have not found whether the money came or whether either man got home.</p>
 <p>Sources: <a href="https://library.oapen.org/bitstream/20.500.12657/75827/1/9780295751245.pdf">Chinese Autobiographical Writing</a></p>
-<h3>ʾs¹r, son of Mgt</h3>
+<h3><a href="https://protik.info/everyone/asr">ʾs¹r, son of Mgt</a></h3>
 <p>Mafraq, northern Jordan. Desert inscription, undated.</p>
 <p>He left his name in the desert, with his father’s name and his lineage, and wrote that he missed his brother Whblh. He asked the goddess Lt to keep him safe and to bring the two of them together again.</p>
 <p>“By ʾs¹r son of Mgt of the lineage of S¹lm and he longed for his brother Whblh” (translated by Ahmad Al-Jallad)</p>
 <p>The script leaves out the vowels, so we can’t be sure how the names sounded. Nothing says when he lived or what had parted them.</p>
 <p>Sources: <a href="https://ociana.osu.edu/inscriptions/1763">OCIANA, Ohio State University</a></p>
-<h3>Claudia Severa</h3>
+<h3><a href="https://protik.info/everyone/severa">Claudia Severa</a></h3>
 <p>Letter found at Vindolanda, Britain. Letter from about 100.</p>
 <p>She was having a birthday on 11 September and wanted her friend Lepidina to come. A scribe wrote the invitation. She added the end herself, and it is almost certainly among the earliest Latin we have in a woman’s handwriting.</p>
 <p>“Farewell, sister, my dearest soul, as I hope to prosper, and hail.” (Tab. Vindol. 291)</p>
 <p>Her age is a guess. Nobody knows if Lepidina went.</p>
 <p>Sources: <a href="https://romaninscriptionsofbritain.org/inscriptions/TabVindol291">Roman Inscriptions of Britain</a></p>
-<h3>Babatha</h3>
+<h3><a href="https://protik.info/everyone/babatha">Babatha</a></h3>
 <p>Maoza, by the Dead Sea. Papers from 94 to 132.</p>
 <p>Babatha owned four date orchards by the Dead Sea. Her son’s guardians paid two denarii a month for his keep. She went to court over it, lost, and was still getting two in 132. During a revolt her legal papers went into a cave with her.</p>
 <p>How she came to be in the cave, and what happened to her there, is not known. Her age is a guess.</p>
 <p>Sources: <a href="https://bibleinterp.arizona.edu/node/2291">The Bible and Interpretation</a></p>
-<h3>Cikai Korran</h3>
+<h3><a href="https://protik.info/everyone/korran">Cikai Korran</a></h3>
 <p>Valley of the Kings, Egypt. Graffiti from about the 1st to 3rd century.</p>
 <p>He was probably from southern India. He visited the tombs of the pharaohs and wrote in Old Tamil that he had been there. He did it eight times, in five tombs. One is five or six metres up, above an entrance.</p>
 <p>“Cikai Korran came here and saw.” (translated from Old Tamil, as printed in Live Science)</p>
 <p>He may have been a chief, a mercenary or a merchant. Nobody knows how he got up so high, or why he wrote his name so often. The date is for the Indian graffiti as a group.</p>
 <p>Sources: <a href="https://livescience.com/archaeology/ancient-egyptians/cikai-korran-came-here-and-saw-visitors-from-india-graffitied-dozens-of-egyptian-tombs-2-000-years-ago">Live Science</a></p>
-<h3>Regina</h3>
+<h3><a href="https://protik.info/everyone/regina">Regina</a></h3>
 <p>South Shields, Britain. Tombstone from the late 100s.</p>
 <p>She came from southern Britain and was enslaved. Barates, a man from Palmyra in Syria, freed her and married her, and she died at thirty. Under the formal Latin on her stone there is one more line, in his own language.</p>
 <p>“Regina, the freedwoman of Barates, alas.” (RIB 1065, from the Palmyrene)</p>
 <p>How she was enslaved, and what she thought of the marriage, nobody recorded.</p>
 <p>Sources: <a href="https://romaninscriptionsofbritain.org/inscriptions/1065">Roman Inscriptions of Britain</a></p>
-<h3>Theon</h3>
+<h3><a href="https://protik.info/everyone/theon">Theon</a></h3>
 <p>Oxyrhynchus, Egypt. Letter from about 200.</p>
 <p>His father, also called Theon, went on a trip without him. The boy wrote him a furious letter in shaky handwriting, full of spelling mistakes. If he wasn’t sent for, he would stop eating.</p>
 <p>“I won’t eat, I won’t drink; there now!” (translated by Grenfell and Hunt, 1898)</p>
 <p>One study puts him at ten or eleven. His father’s reply hasn’t been found.</p>
 <p>Sources: <a href="https://tidsskrift.dk/aigis/article/download/146231/189453/320986">A study in Aigis</a>, <a href="https://medieval.bodleian.ox.ac.uk/catalog/manuscript_5778">Bodleian Library</a></p>
-<h3>The harvester of Mactaris</h3>
+<h3><a href="https://protik.info/everyone/mactar">The harvester of Mactaris</a></h3>
 <p>Mactaris, Tunisia. Inscription from about 260 to 270.</p>
 <p>He was born to a poor father with no property. He worked in the fields, then led gangs of harvesters for eleven years. It got him a house, a seat among the town’s councillors and the office of censor. The story was carved in verse.</p>
 <p>“I reaped twelve harvests under the raging sun, and afterwards became a work gang leader instead of a labourer.” (translated by Parkin and Pomeroy)</p>
 <p>His name can no longer be read. His age and the date are estimates.</p>
 <p>Sources: <a href="https://www.roger-pearse.com/weblog/2020/03/06/the-harvester-who-became-a-magistrate-an-inscription-from-260-270-ad/">Text and translations</a></p>
-<h3>ʾAmatʾabīhā and Marsūʿat</h3>
+<h3><a href="https://protik.info/everyone/yemen-twins">ʾAmatʾabīhā and Marsūʿat</a></h3>
 <p>Highlands of Yemen. Document from about 250.</p>
 <p>They were twin girls. A document cut into a wooden stick hands them over to their mother’s clan, whose men could keep them, order them about, sell them or barter them. One girl’s name means Her Father’s Servant.</p>
 <p>“take possession of the girls and command them [to do things]” (translation published by the University of Hamburg)</p>
 <p>Why they were handed over isn’t stated. Money trouble in the family is a scholar’s suggestion. How old they were is a guess.</p>
 <p>Sources: <a href="https://www.csmc.uni-hamburg.de/publications/aom/mom/45-en.html">University of Hamburg</a></p>
-<h3>Kacana</h3>
+<h3><a href="https://protik.info/everyone/kacana">Kacana</a></h3>
 <p>Niya, Xinjiang, China. Document from about 235 to 325.</p>
 <p>Kacana was enslaved by a man called Lyipeya. A man named Sagana beat him, and on the eighth day he died. Lyipeya complained. The order asks for witnesses on oath, and whether Kacana had done any work after the beating.</p>
 <p>“As a result of that beating the man Kacana died on the eighth day.” (document 144, translated by T. Burrow)</p>
 <p>We only have the claim of the man who held him. His age is a guess, and we have not found how the case ended.</p>
 <p>Sources: <a href="https://depts.washington.edu/silkroad/texts/niyadocts.html">The Niya documents</a></p>
-<h3>Masaga</h3>
+<h3><a href="https://protik.info/everyone/masaga">Masaga</a></h3>
 <p>Niya, Xinjiang, China. Document from about 235 to 325.</p>
 <p>Masaga was a fugitive, and his belongings were taken from him. The list of them survives: four rough cloths, three woollen ones, a silver ornament, two jackets, two belts, three Chinese robes and 2,500 masa.</p>
 <p>“two jackets, two somstamni, two belts, and three Chinese robes” (document 149, translated by T. Burrow)</p>
 <p>We have not found what he was running from, or whether he got anything back. A somstamni was presumably something to wear. His age is a guess.</p>
 <p>Sources: <a href="https://depts.washington.edu/silkroad/texts/niyadocts.html">The Niya documents</a></p>
-<h3>Miwnay</h3>
+<h3><a href="https://protik.info/everyone/miwnay">Miwnay</a></h3>
 <p>Dunhuang, China. Letters from about 313.</p>
 <p>Miwnay was a Sogdian, stranded in Dunhuang for three years with her daughter Shayn and no money. She wrote to her mother. She also wrote to the husband who had left them there.</p>
 <p>“I would rather be a dog’s or a pig’s wife than yours!” (translated by Nicholas Sims-Williams)</p>
 <p>The letters were found in a watchtower near the town, so they probably never arrived. What happened to her and Shayn is unknown.</p>
 <p>Sources: <a href="https://depts.washington.edu/silkroad/texts/sogdlet.html">The letters</a>, <a href="https://sogdians.si.edu/ancient-letters/">Smithsonian</a></p>
-<h3>Rami and Nathasharman</h3>
+<h3><a href="https://protik.info/everyone/rami">Rami and Nathasharman</a></h3>
 <p>Paharpur, Bangladesh. Land charter from about 479.</p>
 <p>They were a Brahmin husband and wife. They went to the city council and paid three gold coins for small plots in four villages. They gave the land to a Jain monastery, to pay for perfume, incense, flowers and lamps for ever.</p>
 <p>“as long as moon, sun and stars will last” (how long the gift was to stand, translated by Arlo Griffiths and Amandine Wattelier-Bricout)</p>
 <p>Their ages are guesses. One line of the charter is partly illegible, and translators differ over some of the wording.</p>
 <p>Sources: <a href="https://dharmalekha.info/texts/INSBengalCharters00052">Text and translation</a></p>
-<h3>Someone who ate with their fingers</h3>
+<h3><a href="https://protik.info/everyone/ceren">Someone who ate with their fingers</a></h3>
 <p>Joya de Cerén, El Salvador. About 600.</p>
 <p>Volcanic ash buried the village on a summer evening, some time between dinner and sleep. The dishes had not been washed. A duck was still tied to a post. Inside one bowl are the marks somebody’s fingers left as they ate.</p>
 <p>Nobody knows whose fingers they were. The villagers seem to have got away, since the only human remains reported from the site were some teeth from a collapsed roof.</p>
 <p>Sources: <a href="https://www.discovermagazine.com/planet-earth/new-world-pompeii">Discover magazine</a></p>
-<h3>Sa’uy</h3>
+<h3><a href="https://protik.info/everyone/sauy">Sa’uy</a></h3>
 <p>Angkor Borei, Cambodia. Inscription from 611.</p>
 <p>In 611 a lord gave some people to a god and had their names cut into stone. There were six dancing girls, some servants and some rice-field workers. One of the male servants was called Sa’uy. It means a stinker.</p>
 <p>Scholars disagree about whether these people were enslaved. Nothing is recorded about Sa’uy except the name.</p>
 <p>Sources: <a href="https://vostokoriens.ru/articles/3432/217156">The inscription, K. 557/600</a></p>
-<h3>Zuo Chongxi</h3>
+<h3><a href="https://protik.info/everyone/zuo">Zuo Chongxi</a></h3>
 <p>Turfan, China. Died in 673.</p>
 <p>Zuo Chongxi lent money. A guard borrowed 48 silver coins from him, due back within ten days, with house, goods or land as security and his mother liable too. When Zuo died, contracts like that one went into his tomb.</p>
 <p>His age is a guess. The contracts show him from one side only, as a man people owed.</p>
 <p>Sources: <a href="https://history.yale.edu/sites/default/files/files/hansen-silk-road-trade.pdf">Valerie Hansen</a></p>
-<h3>Cao Rokhshan</h3>
+<h3><a href="https://protik.info/everyone/rokhshan">Cao Rokhshan</a></h3>
 <p>Turfan, China. Lawsuit from about 670.</p>
 <p>His elder brother lent a Chinese merchant 275 bolts of silk, then disappeared on the way to Kucha. Cao Rokhshan, a Sogdian merchant aged thirty, took the borrower to court. The borrower was ordered to repay the silk with interest.</p>
 <p>The brother may have been killed by bandits. The papers write Rokhshan’s name in Chinese, as Cao Lushan.</p>
 <p>Sources: <a href="https://history.yale.edu/sites/default/files/files/hansen-silk-road-trade.pdf">Valerie Hansen</a></p>
-<h3>Bu Tianshou</h3>
+<h3><a href="https://protik.info/everyone/bu">Bu Tianshou</a></h3>
 <p>Turfan, China. Homework from 710.</p>
 <p>He was twelve by Chinese counting when he copied out the Analects of Confucius as schoolwork, on a scroll about five metres long. At the end he added a verse, with some of the characters wrong.</p>
 <p>“Today the copying is done; teacher, don’t complain it’s late. Tomorrow is a holiday; let the students go home early.” (translated for this page)</p>
 <p>He may have made the verse up, or it may have been a rhyme every student knew.</p>
 <p>Sources: <a href="http://www.chinawriter.com.cn/n1/2020/0708/c404098-31775760.html">China Writer</a>, <a href="https://www.chinadaily.com.cn/a/202205/20/WS6286ebe4a310fd2b29e5de58.html">China Daily</a></p>
-<h3>Ōyake Dōji</h3>
+<h3><a href="https://protik.info/everyone/oyake">Ōyake Dōji</a></h3>
 <p>Nara, Japan. Note from about 770.</p>
 <p>Ōyake Dōji worked in an office at Nara where Buddhist scriptures were copied by hand. When his younger sister died at fifty-one he wrote a note asking for twelve days off. He said he was fearful of defilement. The end of the note is lost.</p>
 <p>“Starting at this time, I am urgently(?) fearful of defilement.” (his note, translated by Bryan Lowe, 2012)</p>
 <p>The note survives because the back of the sheet was used again. The question mark is the translator’s. We have not found whether he got his leave.</p>
 <p>Sources: <a href="https://nirc.nanzan-u.ac.jp/journal/6/article/1351/pdf/download">Bryan Lowe, The Discipline of Writing</a></p>
-<h3>A girl of eleven</h3>
+<h3><a href="https://protik.info/everyone/girl731">A girl of eleven</a></h3>
 <p>Turfan, China. Contract from 731.</p>
 <p>In 731 a Sogdian merchant called Mi Lushan sold her to Tang Rong, a man from Chang’an, for forty bolts of silk. She was eleven. The sale was written down, and that is how we know of her.</p>
 <p>The study we used doesn’t name her, though the contract may. What became of her is not known to us.</p>
 <p>Sources: <a href="https://history.yale.edu/sites/default/files/files/hansen-silk-road-trade.pdf">Valerie Hansen</a></p>
-<h3>Kang Shifen</h3>
+<h3><a href="https://protik.info/everyone/kang">Kang Shifen</a></h3>
 <p>Turfan, China. Court case from 762.</p>
 <p>Kang Shifen was driving an ox cart when he lost control of it in front of an inn and injured two children, each about eight years old. He was ordered to care for them for fifty days.</p>
 <p>His age is a guess. We have not found whether the children recovered.</p>
 <p>Sources: <a href="https://history.yale.edu/sites/default/files/files/hansen-silk-road-trade.pdf">Valerie Hansen</a></p>
-<h3>Deva, wife of Mahamata</h3>
+<h3><a href="https://protik.info/everyone/deva">Deva, wife of Mahamata</a></h3>
 <p>Sigiriya, Sri Lanka. Verse from the 700s to 900s.</p>
 <p>There are women with pearls painted high on the rock at Sigiriya. For centuries visitors wrote verses about them on the polished wall below, and signed them. Deva came with her husband, looked up, and wrote this.</p>
 <p>“That doe eyed dame on the cliff makes me mad. She dangles her pearls and flirts with my husband.” (translated from Sinhala, as printed by Impart)</p>
 <p>She may have been joking. The date is for the verses as a group, and the page that prints this one doesn’t name the translator.</p>
 <p>Sources: <a href="https://imp-art.org/perspectives/dispatches/desires-reactions-interpretations-murals-and-inscriptions-from-sigiriya/">Impart</a>, <a href="https://archives.sundayobserver.lk/2015/11/01/spe-tho01.asp">Sunday Observer</a></p>
-<h3>The old man of eighty-three</h3>
+<h3><a href="https://protik.info/everyone/oldman">The old man of eighty-three</a></h3>
 <p>Dunhuang, China. Copies from 905 to 911.</p>
 <p>He copied the Diamond Sutra at least a dozen times between 905 and 911. For a copy made when he was eighty-three, he mixed blood into the ink. He wrote that he wanted nothing more, except to die soon.</p>
 <p>“Other than a swift departure from the world, there is nothing more that I desire.” (his note of 906, as given by Xin Wen)</p>
 <p>His name is not known. His last dated copies are from 911, and when he died is a guess.</p>
 <p>Sources: <a href="https://fairbank.fas.harvard.edu/research/blog/the-old-man-and-the-book/">Xin Wen, Fairbank Center</a></p>
-<h3>Pu Tabwel</h3>
+<h3><a href="https://protik.info/everyone/tabwel">Pu Tabwel</a></h3>
 <p>Guntur, Java, Indonesia. Court ruling from 907.</p>
 <p>His wife, Campa, died. Her cousin Dharma then demanded one suvarna, a unit of gold, that he said she had owed. A hearing was set and Dharma stayed away. The ruling was that a husband doesn’t owe a debt he never acknowledged. Tabwel kept it in writing.</p>
 <p>“But Dharma did not come at the appointed time (for the hearing).” (from the DHARMA edition by Arlo Griffiths)</p>
 <p>It is the winner’s copy, so Dharma’s side is missing. The year was once read as twenty years later.</p>
 <p>Sources: <a href="https://dharmalekha.info/texts/INSIDENKGuntur">The Guntur inscription, DHARMA</a></p>
-<h3>Er’niangzi</h3>
+<h3><a href="https://protik.info/everyone/erniangzi">Er’niangzi</a></h3>
 <p>Letter found at Dunhuang, China. Letter from the 800s or 900s.</p>
 <p>Er’niangzi, which means Second Daughter, had travelled to Luoyang in the party of an imperial commissioner. She wrote home to her mother, asked how she had been, sent a piece of red brocade for her elder sister, and apologised that her gifts were so few.</p>
 <p>“I have been away for a long time and miss you deeply” (translated in Ebrey, Zhang and Yao, Chinese Autobiographical Writing)</p>
 <p>The opening of the letter is badly damaged. The date is only a range, and her age is a guess.</p>
 <p>Sources: <a href="https://library.oapen.org/bitstream/20.500.12657/75827/1/9780295751245.pdf">Chinese Autobiographical Writing</a></p>
-<h3>Bukah</h3>
+<h3><a href="https://protik.info/everyone/bukah">Bukah</a></h3>
 <p>Laguna, Philippines. Document from 900.</p>
 <p>Bukah was a servant who had been taken over for her family’s debt. In 900 an army commander at Tundun gave her a document that cleared it, for her, for her brothers and sisters, and for all of Namwran’s children and grandchildren. The text survives on a sheet of copper.</p>
 <p>“all children [and] grand-children of daṅ hvan Namwran were cleared together” (translated by Clavé and Griffiths, 2022)</p>
 <p>Older summaries name a Lady Angkatan. In this translation the word is not a name but a description of Bukah, as someone who had been taken over. Namwran was her father or mother.</p>
 <p>Sources: <a href="https://dharmalekha.info/texts/INSIDENKLaguna">The Laguna copperplate, DHARMA</a></p>
-<h3>Sujatabhadra</h3>
+<h3><a href="https://protik.info/everyone/sujatabhadra">Sujatabhadra</a></h3>
 <p>Kathmandu valley, Nepal. Manuscript finished on 31 March 1015.</p>
 <p>He was a craftsman in or near Kathmandu. He copied a Buddhist book on palm leaves, which took many months, and on 31 March 1015 he finished it and added his name. In 1138 it was nearly destroyed. A man called Karunavajra saved it, and added a note in verse.</p>
 <p>Another craftsman may have worked on it with him. Karunavajra was probably an ordinary believer and not a monk.</p>
 <p>Sources: <a href="https://www.cam.ac.uk/research/news/the-1000-year-old-manuscript-and-the-stories-it-tells">University of Cambridge</a></p>
-<h3>Nakkam</h3>
+<h3><a href="https://protik.info/everyone/nakkam">Nakkam</a></h3>
 <p>Thanjavur, Tamil Nadu, India. Inscription from about 1014.</p>
 <p>She belonged to a temple at Niyamam. The king ordered four hundred temple women moved to his great new temple at Thanjavur, and had their names cut into its wall with their house numbers. Nakkam got the sixty-fifth house, and a share of the harvest.</p>
 <p>“To Nakkam, a girl of the Arikulakesari-Isvara (temple) at Niyamam, (who resides in) the sixty-fifth house” (Tanjore temple inscription no. 66, translated from Tamil by E. Hultzsch)</p>
 <p>“Girl” is the translator’s word, and her age is not given. The list doesn’t say whether she wanted to move.</p>
 <p>Sources: <a href="https://www.whatisindia.com/inscriptions/south_indian_inscriptions/volume_2/no_66_68_outside_of_north_enclosure.html">South Indian Inscriptions</a></p>
-<h3>Karima, called Wuhsha</h3>
+<h3><a href="https://protik.info/everyone/wuhsha">Karima, called Wuhsha</a></h3>
 <p>Old Cairo, Egypt. Will from about 1100.</p>
 <p>Wuhsha was a broker who lent money and invested in Indian goods. She had a son from an affair. Her will left the main share to him, fifty dinars for her own funeral, and lamp oil for the synagogue that had shunned her.</p>
 <p>“To his (namely, the boy’s,) father, Ḥassūn of Ascalon, not one penny shall be given” (translated by S. D. Goitein)</p>
 <p>The will does make an exception for the father over two promissory notes. Its date is worked out, not written on it.</p>
 <p>Sources: <a href="https://geniza.princeton.edu/en/documents/1259/">Princeton Geniza Project</a>, <a href="https://jwa.org/encyclopedia/article/wuhsha-broker">Jewish Women’s Archive</a></p>
-<h3>Two runaways</h3>
+<h3><a href="https://protik.info/everyone/runaways">Two runaways</a></h3>
 <p>The border of Nubia. Letter from about 1100.</p>
 <p>Two servants ran away and made for Nubia. The man after them rode a camel day and night. When he heard that they had got there he turned back, because Muslims needed permission to enter. A letter in Arabic tells his side of it.</p>
 <p>“After the flight of the servant, I rode a Nubian camel throughout the day and night” (translated by Geoffrey Khan)</p>
 <p>The letter does not name them, and what happened to them afterwards is unknown. The date is a guess from another letter in the same group.</p>
 <p>Sources: <a href="https://books.openbookpublishers.com/10.11647/obp.0391.04.pdf">Arabic Documents from Medieval Nubia</a></p>
-<h3>Bomma</h3>
+<h3><a href="https://protik.info/everyone/bomma">Bomma</a></h3>
 <p>The Malabar coast, India, and Aden, Yemen. Letter from about 1135.</p>
 <p>He did business in Aden for a trader in India, who had probably enslaved him. A merchant in Aden wrote back to complain. Bomma had gone off and rented himself a place, and had taken eight dinars from him for four months’ living expenses.</p>
 <p>“Most of the time he came to me under the influence of drink, not hearing a word I said.” (Madmun ben Hasan, letter to Abraham Ben Yiju, translated in the Princeton Geniza Project)</p>
 <p>We have only the merchant’s side. The letter calls him a servant, and later historians took him to be enslaved. It spells his name Bama. Bomma is a modern reading of it as a Tulu name.</p>
 <p>Sources: <a href="https://geniza.princeton.edu/documents/5448/">The letter</a>, <a href="https://en.wikipedia.org/wiki/Abraham_Ben_Yiju">Abraham Ben Yiju</a></p>
-<h3>Ashu</h3>
+<h3><a href="https://protik.info/everyone/ashu">Ashu</a></h3>
 <p>Mangalore, Karnataka, India. Deed from 17 October 1132.</p>
 <p>She was an enslaved Tulu woman on the Malabar coast. A Jewish trader from North Africa bought her and freed her with a deed he wrote himself, probably so that he could marry her. It says her name is now to be Berakha, which means blessing.</p>
 <p>“name be called Berakha among the daughters of Israel” (deed of manumission, translated in the Princeton Geniza Project)</p>
 <p>That he freed her in order to marry her is what two leading scholars think. What she wanted is not written down.</p>
 <p>Sources: <a href="https://geniza.princeton.edu/documents/5501">The deed</a>, <a href="https://en.wikipedia.org/wiki/Abraham_Ben_Yiju">Abraham Ben Yiju</a></p>
-<h3>David ben Maimon</h3>
+<h3><a href="https://protik.info/everyone/david">David ben Maimon</a></h3>
 <p>Aydhab, on the Red Sea. Letter from about 1170.</p>
 <p>David was a trader from Old Cairo. He crossed the desert to a Red Sea port, found nothing to buy but indigo, and decided to sail on to India. He wrote to tell his older brother, the philosopher Maimonides, not to worry. He died at sea.</p>
 <p>“He who saved me from the desert […] will save me while on sea.” (translated by S. D. Goitein)</p>
 <p>The letter is damaged and its year is inferred. His age is a guess.</p>
 <p>Sources: <a href="https://geniza.princeton.edu/en/documents/9675/">Princeton Geniza Project</a>, <a href="https://exhibitions.lib.cam.ac.uk/discardedhistory/?p=105">Cambridge</a></p>
-<h3>Mouna</h3>
+<h3><a href="https://protik.info/everyone/mouna">Mouna</a></h3>
 <p>Qasr Ibrim, Egypt. Deed from the late 1100s.</p>
 <p>Mouna and Manyi sold a piece of land they had inherited from their mother, Mashankissi. The price was twelve pieces of gold. A second deed, from a few years later, sells the same land for the same twelve pieces.</p>
 <p>It may not have been a real sale. The scholars who studied the deeds think it could have been a loan with the land as security, and the second deed the repayment.</p>
 <p>Sources: <a href="https://bazhum.muzhp.pl/media/files/The_Journal_of_Juristic_Papyrology/The_Journal_of_Juristic_Papyrology-r2012-t42/The_Journal_of_Juristic_Papyrology-r2012-t42-s195-228/The_Journal_of_Juristic_Papyrology-r2012-t42-s195-228.pdf">Nowak and Wojciechowski, 2012</a></p>
-<h3>Gyða</h3>
+<h3><a href="https://protik.info/everyone/gyda">Gyða</a></h3>
 <p>Bergen, Norway. Rune-stick from the Middle Ages.</p>
 <p>Gyða wanted somebody home. The message was cut in runes on a piece of wood, and it turned up at Bryggen, the old waterfront of Bergen. There are more runes on the stick, which the runic database leaves untranslated.</p>
 <p>“Gyða says that you should go home.” (as translated in the Rundata runic database)</p>
 <p>It doesn’t say who was wanted, or where they were. The date is loose, and her age is a guess.</p>
 <p>Sources: <a href="https://rundata.info/inscription/n-b149/">Rundata, N B149</a>, <a href="https://en.wikipedia.org/wiki/Bryggen_inscriptions">Bryggen inscriptions</a></p>
-<h3>Onfim</h3>
+<h3><a href="https://protik.info/everyone/onfim">Onfim</a></h3>
 <p>Novgorod, Russia. Around 1250.</p>
 <p>Onfim was about seven and learning his letters on strips of birch bark. He would start the alphabet and then draw instead. On one piece he is a horseman spearing an enemy, with his name beside him so there is no mistake.</p>
 <p>“I am a beast.” (his caption to another drawing, translated by Jos Schaeken)</p>
 <p>His age is judged from the drawings. Nothing is known of the rest of his life.</p>
 <p>Sources: <a href="http://gramoty.ru/birchbark/document/show/novgorod/199/">The birch bark database</a>, <a href="https://www.livescience.com/archaeology/onfims-doodle-a-13th-century-kids-self-portrait-on-horseback-slaying-an-enemy">Live Science</a></p>
-<h3>Mikita</h3>
+<h3><a href="https://protik.info/everyone/mikita">Mikita</a></h3>
 <p>Novgorod, Russia. Letter from the late 1200s.</p>
 <p>Mikita wrote to Malanija on a strip of birch bark and asked her to marry him. It took him a couple of short sentences. He also named a witness, Ignat Moiseev.</p>
 <p>“Marry me. I want you, and you me.” (as printed at Medievalists.net)</p>
 <p>The source doesn’t say what she answered. His age is a guess.</p>
 <p>Sources: <a href="https://www.medievalists.net/2018/08/medieval-daily-life-birchbark/">Medievalists.net</a></p>
-<h3>Pierre Maury</h3>
+<h3><a href="https://protik.info/everyone/maury">Pierre Maury</a></h3>
 <p>Montaillou, Pyrenees, France. Last recorded in 1324.</p>
 <p>Pierre Maury was a shepherd from Montaillou. He minded sheep for several of the villagers, then walked flocks through Foix and Catalonia with other shepherds. His brother and a neighbour won him over to a faith the Church was hunting. He married once, and it lasted a few days.</p>
 <p>He was imprisoned in 1324 and there is no record of him after that. How and when he died is unknown.</p>
 <p>Sources: <a href="https://en.wikipedia.org/wiki/Pierre_Maury">Pierre Maury</a></p>
-<h3>Sanmaq</h3>
+<h3><a href="https://protik.info/everyone/sanmaq">Sanmaq</a></h3>
 <p>Kara-Djigach, Kyrgyzstan. Gravestone from 1338.</p>
 <p>The gravestone calls Sanmaq a believer and says that he died of pestilence. It gives the year, then adds that it was the Year of the Tiger, Bars in Turkic. In that cemetery and another, an unusually large number of burials date from 1338 and 1339.</p>
 <p>“This is the tomb of the believer Sanmaq. [He] died of pestilence” (gravestone, translated in Spyrou and others, 2022)</p>
 <p>Sanmaq’s age is not recorded in what we read, and the translators have supplied the word “he”.</p>
 <p>Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9217749/">Spyrou and others in Nature</a></p>
-<h3>The Foster-Father</h3>
+<h3><a href="https://protik.info/everyone/saitam">The Foster-Father</a></h3>
 <p>Sukhothai, Thailand. Monastery dedicated in 1384.</p>
 <p>His wife, Det, had been wet-nurse to a future king, so he was known as the Foster-Father. In 1377 he turned his home into a monastery, planted a bodhi tree and assigned a family to cook for the monks. Then he was ordained, and had his wives ordained too.</p>
 <p>“he went rejoicing and worshiping to be ordained” (translated by Griswold and Prasert, 1971)</p>
 <p>Which king Det nursed is an inference, and she had died before the stone was cut. He had a name of his own, which meant Black, the fourth son.</p>
 <p>Sources: <a href="https://thesiamsociety.org/wp-content/uploads/1971/03/JSS_059_1l_GriswoldPrasert_InscriptionOfVatJanLom.pdf">The Siam Society</a>, <a href="https://db.sac.or.th/inscriptions/inscribe/detail/250">Thai inscriptions database</a></p>
-<h3>Na Sin-geol</h3>
+<h3><a href="https://protik.info/everyone/nasingeol">Na Sin-geol</a></h3>
 <p>Letter found in a tomb at Daejeon, South Korea. Letter from the 1490s.</p>
 <p>Na Sin-geol was a junior army officer posted far north, in Hamgyeong. He wrote to his wife that he missed her, his mother and the children, asked her to send clothes, and asked her to look after the farm. The letter was buried in her tomb.</p>
 <p>The letter is not dated, and the 1490s is a presumption. We have not found what she wrote back.</p>
 <p>Sources: <a href="https://www.koreatimes.co.kr/lifestyle/trends/20221230/oldest-hangeul-letter-to-be-granted-2nd-highest-cultural-heritage-status">The Korea Times</a></p>
-<h3>Someone who gave their hair</h3>
+<h3><a href="https://protik.info/everyone/khipu">Someone who gave their hair</a></h3>
 <p>The Andes, South America. Around 1498.</p>
 <p>A khipu is a set of knotted cords, used in the Inka empire to keep records. The main cord of this one is human hair, about 90 centimetres long and years in the growing. The hair shows little trace of the meat and maize beer that the rulers lived on.</p>
 <p>The idea that the hair is the maker’s own, left as a kind of signature, leans on what later Andean communities did. Some experts dispute that link.</p>
 <p>Sources: <a href="https://www.npr.org/2025/08/13/nx-s1-5500316/khipu-quipu-inca-empire-knots-record-keeping">NPR</a></p>
-<h3>María Salomé</h3>
+<h3><a href="https://protik.info/everyone/salome">María Salomé</a></h3>
 <p>Culhuacan, Mexico. Will from about 1580.</p>
 <p>She dictated her will in Nahuatl. She left her daughter María Ana several plots of land outright. One she left to María Ana and her husband together, and she explained why.</p>
 <p>“Because she is a female, how is she going to work it? My husband Juan Téllez is to look out for her.” (The Testaments of Culhuacan, ed. Cline and León-Portilla)</p>
 <p>Only part of the will survives and it has no date. The year comes from the documents around it, and her age is a guess.</p>
 <p>Sources: <a href="https://www.history.ucsb.edu/wp-content/uploads/testaments_of_culhuacan.pdf">The Testaments of Culhuacan</a></p>
-<h3>Won’s mother</h3>
+<h3><a href="https://protik.info/everyone/won">Won’s mother</a></h3>
 <p>Andong, Korea. Letter from 1586.</p>
 <p>Her husband died at about thirty, leaving her with a small son and another child on the way. She wrote him a letter and it was buried with him. It was found in 1998, when the grave was moved.</p>
 <p>“You always said, ‘Dear, let’s live together until our hair turns gray and die on the same day.’” (as printed in Archaeology magazine)</p>
 <p>Her own name was not written down. What became of her and the baby is unknown.</p>
 <p>Sources: <a href="https://archive.archaeology.org/1003/abstracts/korea.html">Archaeology magazine</a>, <a href="https://en.wikipedia.org/wiki/Yi_Eung-tae">Yi Eung-tae</a></p>
-<h3>Banarasidas</h3>
+<h3><a href="https://protik.info/everyone/banarasidas">Banarasidas</a></h3>
 <p>Jaunpur and Agra, Uttar Pradesh, India. Autobiography finished in the winter of 1641.</p>
 <p>He was a Jain merchant and the son of a jeweller. In 1641 he finished an account of his own life, and called it Half a Story. It tells how all nine of his children died. It also says what he did when nobody was looking.</p>
 <p>“Sometimes finding himself alone, he [Banarasi] breaks into a dance.” (translated by Rohini Chowdhury, as printed in Scroll)</p>
 <p>We have only his word for the dancing. The article used here doesn’t say when he died.</p>
 <p>Sources: <a href="https://scroll.in/article/969727/what-a-jain-merchants-rare-and-candid-autobiography-tells-us-about-life-in-the-mughal-era">Scroll</a></p>
-<h3>Crispina Peres</h3>
+<h3><a href="https://protik.info/everyone/crispina">Crispina Peres</a></h3>
 <p>Cacheu, Guinea-Bissau. Arrested in 1665.</p>
 <p>Crispina Peres was a powerful trader in Cacheu, and she had rivals. In 1665 she was arrested for the Inquisition, accused of African rites, and taken to Lisbon, where she was held for several years. She answered the court in Guinean Creole, through an interpreter.</p>
 <p>The court that held her wrote the record, from an interpreter’s version, so her own words reach us second-hand.</p>
 <p>Sources: <a href="https://www.thebritishacademy.ac.uk/blog/how-an-inquisition-trial-helped-uncover-ordinary-lives-and-gender-relations-in-17th-century-west-africa/">British Academy</a>, <a href="https://www.thebritishacademy.ac.uk/documents/4669/1._African_Voices_Introduction.pdf">Introduction to the trial edition</a></p>
-<h3>The woman Wang</h3>
+<h3><a href="https://protik.info/everyone/wang">The woman Wang</a></h3>
 <p>Tancheng, Shandong, China. Murder case from 1672.</p>
 <p>She left an unhappy marriage with another man, who soon abandoned her. A Daoist priest sheltered her, but a neighbour told her husband, Ren, and he took her back. On a snowy night he killed her, then accused the priest. He confessed under threat of torture.</p>
 <p>Her given name is not in the source. The best-known book about her includes a dream that its author, Jonathan Spence, imagined.</p>
 <p>Sources: <a href="https://thechinaproject.com/2022/01/26/the-death-of-woman-wang-and-the-life-jonathan-spence/">The China Project</a></p>
-<h3>Olaus Sirma</h3>
+<h3><a href="https://protik.info/everyone/sirma">Olaus Sirma</a></h3>
 <p>Enontekiö, Finnish Lapland. Songs printed in 1673.</p>
 <p>Olaus Sirma was Sámi and went south to study at Uppsala. A professor there was writing a book about his people, so he gave him the words of two love songs. Later, as a priest, he translated a catechism into Kemi Sámi and twice asked for money to print it.</p>
 <p>“Let the sun shine warmly on the lake, on Squirrel Lake.” (from one of the songs, as printed on Wikipedia)</p>
 <p>The money never came, and the catechism was not printed until 1913. His birth year and birthplace are approximate.</p>
 <p>Sources: <a href="https://en.wikipedia.org/wiki/Olaus_Sirma">Olaus Sirma</a></p>
-<h3>Páscoa</h3>
+<h3><a href="https://protik.info/everyone/pascoa">Páscoa</a></h3>
 <p>Salvador, Brazil. Arrested on 20 August 1700.</p>
 <p>Páscoa had been enslaved in Africa and then in Brazil, and was free by the time the Inquisition arrested her in Salvador in 1700. She had married in Angola, and again in Brazil while her first husband was alive. She was put on a ship to Lisbon to be tried. Her historian says she never admitted defeat.</p>
 <p>Her birth year is a guess. We know her because the court wrote her down.</p>
 <p>Sources: <a href="https://u-paris.fr/pascoa-et-ses-deux-maris-une-esclave-entre-angola-bresil-et-portugal/">Université Paris Cité</a></p>
-<h3>Damma</h3>
+<h3><a href="https://protik.info/everyone/damma">Damma</a></h3>
 <p>Popo, West Africa, and St. Thomas. Letter from 1739.</p>
 <p>Damma was taken from West Africa and enslaved on a Danish island in the Caribbean. By 1739 she was old and free. She wrote to the Queen of Denmark, in her own language and in Dutch Creole, to ask that the Black women of the island be allowed to worship.</p>
 <p>“At the time when I lived in Papaa, in Africa, I served the Lord Masu.” (translated from the Dutch Creole, in Sensbach, Rebecca’s Revival)</p>
 <p>Missionaries passed the letter on and may have shaped it. Her birth year is a weak guess: she died in 1747, “an old woman”.</p>
 <p>Sources: <a href="https://religionandslavery.org/ps%3A-letter-to-denmark-que">The letter</a>, <a href="https://core.ac.uk/download/83778865.pdf">Louise Sebro, 2010 (Danish)</a></p>
-<h3>Belinda Sutton</h3>
+<h3><a href="https://protik.info/everyone/belinda">Belinda Sutton</a></h3>
 <p>Boston, Massachusetts. Petition of 14 February 1783.</p>
 <p>She was born on the banks of the “Rio de Valta” and lost her home before she was twelve. At about seventy she petitioned for an allowance from the estate of Colonel Royall, for herself and a daughter in worse health than she was.</p>
 <p>“is denied the enjoyment of one morsel of that immense wealth” (her petition, 1783)</p>
 <p>The Rio de Valta is probably the Volta, in Ghana. Her age when she died is a guess.</p>
 <p>Sources: <a href="https://royallhouse.org/belinda-suttons-1783-petition-full-text/">Royall House and Slave Quarters</a></p>
-<h3>Martha Ballard</h3>
+<h3><a href="https://protik.info/everyone/ballard">Martha Ballard</a></h3>
 <p>Hallowell, Maine. Diary entry from 26 November 1795.</p>
 <p>Martha Ballard was a midwife and kept a diary. One Thursday in 1795 she did the housework, nursed her cow and picked wool until eleven at night. Then a neighbour called her to his house, and she sat up until morning.</p>
 <p>“A womans work is Never Done as ye Song Says, and happy Shee whos Strength holds out to the End of ye rais” (her diary, in her spelling)</p>
 <p>The line isn’t hers. She says she is quoting a song.</p>
 <p>Sources: <a href="https://dohistory.org/diary/1795/11/17951123_print.html">Her diary, DoHistory</a>, <a href="https://dohistory.org/martha">Her life, DoHistory</a></p>
-<h3>Semiavou</h3>
+<h3><a href="https://protik.info/everyone/semiavou">Semiavou</a></h3>
 <p>Tromelin Island, Indian Ocean. Rescued in 1776.</p>
 <p>A ship carrying enslaved people from Madagascar was wrecked in 1761. The crew sailed away and left sixty of them on a tiny island. Fifteen years later seven women were still alive there. Semiavou was one, with a baby son. The official who took them in renamed her Eve.</p>
 <p>Her name meant “one who is not proud”. Her age is a guess, and nothing is known of how the survivors lived once they were freed in Mauritius.</p>
 <p>Sources: <a href="https://archaeology.org/issues/september-october-2014/features/tromelin-island-castaways/">Archaeology magazine</a>, <a href="https://en.wikipedia.org/wiki/Tromelin_Island">Tromelin Island</a></p>
-<h3>Gregório Luís</h3>
+<h3><a href="https://protik.info/everyone/gregorio">Gregório Luís</a></h3>
 <p>Engenho Santana, Bahia, Brazil. Terms from about 1789.</p>
 <p>He led about fifty enslaved people who fled a Brazilian sugar mill and set up their own settlement in the forest. For two years the mill stood idle. Then they offered to come back, on written terms. They wanted Fridays and Saturdays for themselves, and different overseers.</p>
 <p>“We shall be able to play, relax and sing any time we wish without your hinderance nor will permission be needed.” (the terms, as printed by the historian Stuart B. Schwartz)</p>
 <p>One report says that fifty left and a later one says most of the three hundred. They were tricked and captured, and he was held in Salvador for some sixteen years without trial.</p>
 <p>Sources: <a href="https://web.as.uky.edu/history/faculty/myrup/his206/10c%20-%20Gregorio%20Luis.pdf">Stuart B. Schwartz’s article</a></p>
-<h3>Esperança Garcia</h3>
+<h3><a href="https://protik.info/everyone/esperanca">Esperança Garcia</a></h3>
 <p>Piauí, Brazil. Letter from 1770.</p>
 <p>She was about nineteen and enslaved. She had been taken from the farm where she lived with her husband, to cook in another man’s house. Her small son was beaten there until his mouth bled. She wrote to the governor of Piauí and asked to be sent home.</p>
 <p>“so that I can live with my husband and baptize my daughter.” (her letter, as translated at Enslaved.org)</p>
 <p>Her age comes from a later inventory that lists an Esperança, 27, married to Ignácio, from Angola, with seven living children. It is taken to be her.</p>
 <p>Sources: <a href="https://enslaved.org/fullStory/16-23-92881/">Enslaved.org</a></p>
-<h3>Sarah Simon</h3>
+<h3><a href="https://protik.info/everyone/sarahsimon">Sarah Simon</a></h3>
 <p>Lebanon, Connecticut. Letter from 4 April 1769.</p>
 <p>Sarah Simon was Narragansett. She and her brothers were pupils at a mission school in Connecticut. Her mother was ill, and Sarah wrote to Eleazar Wheelock, who ran the school, for permission to go home. She thought it her great duty, she told him.</p>
 <p>“I want very much to see my Mother I understand she has met with trouble lately” (her letter, with the spelling modernised by Dartmouth)</p>
 <p>Her age is a guess, and her mother was also called Sarah Simon. Dartmouth’s account of her life doesn’t say what became of her after she left the school.</p>
 <p>Sources: <a href="https://collections.dartmouth.edu/occom/html/normalized/769254-1-normalized.html">Her letter, Dartmouth</a>, <a href="https://collections.dartmouth.edu/occom/html/ctx/personography/pers0490.ocp.html">Her life, Dartmouth</a></p>
-<h3>Ence’ Lena</h3>
+<h3><a href="https://protik.info/everyone/lena">Ence’ Lena</a></h3>
 <p>Bengkulu, Sumatra, Indonesia. Letters from 1784 and 1785.</p>
 <p>She was a Malay woman who had lived for years with a man called John Marsden and had three children with him. When they were apart she sent him letters. In one she says that only now does she feel the separation.</p>
 <p>“I am like a fish gasping for water and without any good fortune left or right.” (translated by E. Ulrich Kratz, 2006)</p>
 <p>Two of the letters are dated and the rest are not. Her age is a guess.</p>
 <p>Sources: <a href="https://rejang-lebong.blogspot.com/2008/06/letters-of-temporary-spouse-from.html">Kratz, 2006, reposted</a></p>
-<h3>Patyegarang</h3>
+<h3><a href="https://protik.info/everyone/patyegarang">Patyegarang</a></h3>
 <p>Sydney, Australia. Notebooks from 1790 to 1791.</p>
 <p>She was about fifteen when she taught her language, the language of the Sydney coast, to William Dawes, an officer of the new British colony, and he wrote down what she said. Once he told her that if she washed often she would become white. She threw down her towel.</p>
 <p>“Tyerabárrbowaryaou. I shall not become white.” (with William Dawes’s own translation)</p>
 <p>Dawes may have been joking. Nothing certain is known of her after he left in December 1791.</p>
 <p>Sources: <a href="https://digital.soas.ac.uk/dawes/about">Dawes’s notebooks, SOAS</a>, <a href="https://bangarra-knowledgeground.com.au/productions/patyegarang/i-shall-not-become-white">Bangarra</a></p>
-<h3>The woman of San Nicolas</h3>
+<h3><a href="https://protik.info/everyone/nicoleno">The woman of San Nicolas</a></h3>
 <p>San Nicolas Island, California. Died in 1853.</p>
 <p>She was Nicoleño. Her people were taken off their island in 1835 and she stayed. She was brought to the mainland eighteen years later and died within seven weeks. Four words of her language were written down, and people remembered her songs.</p>
 <p>She may not have been alone all that time. One archaeologist argues she had stayed with a son, who later died. Her own name is lost. A priest called her Juana María as she was dying.</p>
 <p>Sources: <a href="https://www.nps.gov/subjects/islandofthebluedolphins/lone-woman-of-san-nicolas-island.htm">National Park Service</a>, <a href="https://www.smithsonianmag.com/history/what-archaeologists-and-historians-are-finding-about-heroine-beloved-young-adult-novel-180967401/">Smithsonian</a></p>
-<h3>David Drake</h3>
+<h3><a href="https://protik.info/everyone/drake">David Drake</a></h3>
 <p>Edgefield, South Carolina. Jar from 1857.</p>
 <p>He was enslaved for most of his life in the potteries around Edgefield, where he made jars. On some of them he wrote rhymes. One, from 1857, wonders about his family and then wishes friendship to every nation.</p>
 <p>“I wonder where is all my relation” (his verse on a jar, 1857)</p>
 <p>Nobody knows how he learned to read and write. He took the surname Drake once he was free, and died some time after 1870.</p>
 <p>Sources: <a href="https://americanart.si.edu/blog/david-drake-potter-poet">Smithsonian American Art Museum</a></p>
-<h3>Tsuneno</h3>
+<h3><a href="https://protik.info/everyone/tsuneno">Tsuneno</a></h3>
 <p>Ishigami, Echigo, and Edo (now Tokyo), Japan. Left for Edo in 1839, died in 1853.</p>
 <p>Tsuneno, a priest’s daughter twice divorced, told her family she was going to Takada. She pawned six kimono and left for Edo, where she worked as a maid. She wrote home that her hands and feet went numb, and that she had no bedding.</p>
 <p>“everything in Edo is delicious” (in a letter home, translated by Amy Stanley)</p>
 <p>Most of this comes from her own letters. The article says little about her life before 1833, and we have not checked how her letters survived.</p>
 <p>Sources: <a href="https://warwick.ac.uk/fac/arts/history/ghcc/event/events/stanley_maidservants_tales_narrating_domestic_and_global_history_in_eurasia_1600-1900_2016.pdf">Amy Stanley, Maidservants’ Tales</a></p>
-<h3>Rassundari Devi</h3>
+<h3><a href="https://protik.info/everyone/rassundari">Rassundari Devi</a></h3>
 <p>Pabna and Ramdia, Bangladesh. Autobiography from 1876.</p>
 <p>She was married at twelve to a small landowner. She wanted to read, so she hid a few pages of a manuscript of the Chaitanya Bhagavata, and by twenty-five she had learned. She published the story of her own life, and added a second part in her eighties.</p>
 <p>The dates are from one encyclopaedia. It doesn’t say what month she died in, so she may have been eighty-eight or eighty-nine.</p>
 <p>Sources: <a href="https://en.banglapedia.org/index.php/Rasasundari%2C_Shreemati">Banglapedia</a></p>
-<h3>ǁKabbo</h3>
+<h3><a href="https://protik.info/everyone/kabbo">ǁKabbo</a></h3>
 <p>The Bitterpits, near the Strontbergen, South Africa. Dictated 1871 to 1873.</p>
 <p>He was sentenced to two years’ hard labour for stock theft. From 1871 he lived with two researchers, Bleek and Lloyd, and taught them his language, ǀXam. They promised him a gun if he stayed on. He told Lucy Lloyd he wanted his stories known through books.</p>
 <p>His age is an estimate made at the time. One scholar, Anthony Traill, ties the theft to a war of resistance against the colony, and not only to hunger.</p>
 <p>Sources: <a href="https://digitalbleeklloyd.uct.ac.za/kabbo.html">Digital Bleek and Lloyd</a></p>
-<h3>Eruera Pare Hongi</h3>
+<h3><a href="https://protik.info/everyone/eruera">Eruera Pare Hongi</a></h3>
 <p>Northland, New Zealand. Letter from about 1825.</p>
 <p>Eruera was Ngāpuhi. At ten he wrote to the chiefs of Europe, in the earliest known letter in the Māori language. He asked their names, and whether they would send him some paper so that he could write to them. At twenty he wrote out the Declaration of Independence.</p>
 <p>Historians disagree about whether he only copied the Declaration or also shaped its words. One source dates the letter to 1825 and another to 1826.</p>
 <p>Sources: <a href="https://nzhistory.govt.nz/node/57506">NZHistory</a>, <a href="https://www.waitangi.org.nz/learn-blog/international-literacy-day-2021">Waitangi Treaty Grounds</a></p>
-<h3>Yamamoto Otokichi</h3>
+<h3><a href="https://protik.info/everyone/otokichi">Yamamoto Otokichi</a></h3>
 <p>Onoura, Mihama, Japan, and Singapore. Lost at sea in 1832, died in 1867.</p>
 <p>Otokichi was an apprentice sailor when a typhoon took the mast and rudder of his cargo ship. After fourteen months adrift, three of the crew came ashore in North America. When a ship tried to take him home, Japan fired cannon at it. He died in Singapore.</p>
 <p>The source also calls him fourteen when he sailed, which does not quite fit a birth in 1817.</p>
 <p>Sources: <a href="https://biblioasia.nlb.gov.sg/vol-12/issue-2/jul-sep-2016/yamamoto-otokichi">BiblioAsia, National Library Singapore</a></p>
-<h3>Kale</h3>
+<h3><a href="https://protik.info/everyone/kale">Kale</a></h3>
 <p>Mendi country, Sierra Leone. Letter of 4 January 1841.</p>
 <p>Kale was a Mende captive from the ship Amistad. He wrote to John Quincy Adams, who would soon defend the captives before the Supreme Court, and asked him to make them free. He added that Americans could not talk Mende, and were they crazy too?</p>
 <p>“Some people say Mendi people crazy, Mendi people dolt, because we no talk American language.” (Kale to John Quincy Adams, 1841)</p>
 <p>His age is a guess. The court freed the captives and those who lived went home, but what became of Kale after that is not in these sources.</p>
 <p>Sources: <a href="https://macmillan.yale.edu/glc/kale-john-quincy-adams-141841">The letter, at Yale</a>, <a href="https://masshist.org/object-of-the-month/objects/january-2003-2003-01-01">Massachusetts Historical Society</a></p>
-<h3>Oluale Kossola</h3>
+<h3><a href="https://protik.info/everyone/kossola">Oluale Kossola</a></h3>
 <p>Benin, then Alabama. Died in 1935.</p>
 <p>He was about nineteen when he was captured and shipped to Alabama on the Clotilda, 52 years after the United States had banned the trade. Once free, he and others from the ship bought land and built a town. He outlived his wife and all six of their children.</p>
 <p>“I want tellee somebody who I is, so maybe dey go in de Afficky soil some day and callee my name” (to Zora Neale Hurston, in Barracoon, in her spelling)</p>
 <p>He is often called the last survivor of the ship. At least two women outlived him, Redoshi and Matilda McCrear.</p>
 <p>Sources: <a href="https://encyclopediaofalabama.org/article/cudjo-lewis/">Encyclopedia of Alabama</a></p>
-<h3>Muktabai Salve</h3>
+<h3><a href="https://protik.info/everyone/muktabai">Muktabai Salve</a></h3>
 <p>Pune, Maharashtra, India. Essay from 1855.</p>
 <p>She was a student in Pune at a school for Mahar and Mang children, whom higher castes would not touch. She wrote an essay in Marathi about how her people were treated, and a journal in Ahmednagar printed it.</p>
 <p>“Writing any more about this injustice brings tears to my eyes.” (translated from Marathi, on the Saheli website)</p>
 <p>Nobody knows what became of her. The source used here doesn’t give her age.</p>
 <p>Sources: <a href="https://sites.google.com/site/saheliorgsite/caste/muktabai-a-fearless-dalit-voice-1855">Saheli</a></p>
-<h3>Kinthup</h3>
+<h3><a href="https://protik.info/everyone/kinthup">Kinthup</a></h3>
 <p>Darjeeling, India, and Tibet. Sent to Tibet in 1880.</p>
 <p>He was a Lepcha tailor who could not read. In 1880 the Survey of India sent him to Tibet with a lama, who sold him. He escaped, was caught, and was bought by an abbot. He still put five hundred sticks into a river to trace it. Nobody saw them.</p>
 <p>He described his route from memory, some of it thirty years later. He was given a medal and refused a pension.</p>
 <p>Sources: <a href="https://www.india-seminar.com/2019/723/723_parimal_bhattacharya.htm">Seminar</a></p>
-<h3>Liu Dapeng</h3>
+<h3><a href="https://protik.info/everyone/liudapeng">Liu Dapeng</a></h3>
 <p>Chiqiao, Shanxi, China. Diary kept for 50 years, died in 1942.</p>
 <p>Liu Dapeng was a village teacher who also tried trading and farming, with little success. He kept a diary for fifty years, often adding to it three or four times a day. He burned discarded cigarette packs as a ritual, out of respect for the written word.</p>
 <p>The source paraphrases the diary and does not quote it. His age comes from the years 1857 and 1942.</p>
 <p>Sources: <a href="https://news.harvard.edu/gazette/story/2007/02/chinese-diarist-opens-door-to-history/">Harvard Gazette, 2007</a></p>
-<h3>Charlie Colombi</h3>
+<h3><a href="https://protik.info/everyone/colombi">Charlie Colombi</a></h3>
 <p>Beenleigh, Queensland, Australia. Testimony from 1906.</p>
 <p>In 1906 a royal commission questioned Pacific Islanders in Queensland, who were facing deportation. Charlie Colombi said he had been there twenty years, had come on a ship called the Chance, was unmarried and didn’t want to go back to Buka Buka. They asked about money in the bank.</p>
 <p>His name is spelt two ways, and his age is a guess. Whether he was sent back has not been traced.</p>
 <p>Sources: <a href="https://www.slq.qld.gov.au/blog/digitised-slq-islanders-speak-out-about-deportation-1906">State Library of Queensland</a></p>
-<h3>Haimabati Sen</h3>
+<h3><a href="https://protik.info/everyone/haimabati">Haimabati Sen</a></h3>
 <p>Bengal, now India and Bangladesh. Memoir by a doctor who died in 1933.</p>
 <p>Before she was ten she was married to a man of forty-five who had already lost two wives. He died within months, and left her a child widow. She married again at twenty-three, qualified as an obstetric surgeon, and wrote her life down in Bengali.</p>
 <p>The page used here gives only the years of her birth and death, so she may have been sixty-six. It says she took a subordinate place in her second husband’s household.</p>
 <p>Sources: <a href="https://www.timeshighereducation.com/books/a-life-of-self-healing/164762.article">Times Higher Education</a></p>
-<h3>Ning Lao Taitai</h3>
+<h3><a href="https://protik.info/everyone/ninglao">Ning Lao Taitai</a></h3>
 <p>Penglai, Shandong, China. Life story told to Ida Pruitt, published in 1945.</p>
 <p>Married at fourteen to an opium addict, she went out begging, and said it was not the hardest life, because a beggar woman could go where she pleased. When he sold their four-year-old daughter she took the baby and left. She became a cook, then a pedlar to rich women.</p>
 <p>“But I did not miss him when he died.” (as told to Ida Pruitt)</p>
 <p>Her words come to us through Pruitt’s English. We have not found when she died, and 72 is a guess.</p>
 <p>Sources: <a href="https://digfir-published.macmillanusa.com/mckayworld10e/mckayworld10e_ch29_24.html">A History of World Societies, Macmillan</a></p>
-<h3>Bisho Jarsa</h3>
+<h3><a href="https://protik.info/everyone/bisho">Bisho Jarsa</a></h3>
 <p>Lovedale and Cradock, South Africa. Freed at sea in 1888.</p>
 <p>Bisho was an Oromo girl. She was orphaned in 1887 and sold to slave merchants for a small quantity of maize. A British warship took her off a dhow near Yemen. She was sent to South Africa, trained as a teacher, taught in Cradock and married a minister.</p>
 <p>Her birth and death dates are not given in this source, so her age is a guess.</p>
 <p>Sources: <a href="https://sahistory.org.za/people/bisho-jarsa">South African History Online</a></p>
-<h3>Dilbar Khan</h3>
+<h3><a href="https://protik.info/everyone/dilbar">Dilbar Khan</a></h3>
 <p>Lahore, Pakistan. Letter from 21 May 1916.</p>
 <p>He was a Pathan, and a watchman at the Veterinary College in Lahore. On 21 May 1916 he wrote in Pashto to Abdul Hakeem Khan, who was away with a cavalry regiment in the war. He had heard nothing from him.</p>
 <p>“How am I to fool my heart when it is full of grief because no letter comes from you?” (translated from Pashto, as printed in Dawn)</p>
 <p>What they were to each other isn’t said in the source used here. Nor is whether an answer ever came.</p>
 <p>Sources: <a href="https://www.dawn.com/news/amp/1471445">Dawn</a></p>
-<h3>Baba of Karo</h3>
+<h3><a href="https://protik.info/everyone/baba">Baba of Karo</a></h3>
 <p>Karo, northern Nigeria. Told her life in 1949.</p>
 <p>Baba, a Hausa woman, told her life story to Mary Smith in 1949. She had four husbands. She divorced the first and married a Koranic scholar, and went with him on his teaching journeys. They had no children and separated. The next was a farmer and jail warder.</p>
 <p>“I did not love Duma, but my ‘fathers’ said they would beat me” (translated from Hausa by Mary Smith)</p>
 <p>We have her life as Mary Smith recorded and translated it. Sources disagree about when she was born. One says 1877 and another says 1890.</p>
 <p>Sources: <a href="https://aflit.arts.uwa.edu.au/revieweng_karo12.html">University of Western Australia</a>, <a href="https://en.wikipedia.org/wiki/Baba_of_Karo">Baba of Karo</a></p>
-<h3>Fadhma Amrouche</h3>
+<h3><a href="https://protik.info/everyone/fadhma">Fadhma Amrouche</a></h3>
 <p>Kabylia, Algeria. Memoir begun in 1946.</p>
 <p>Fadhma was a Kabyle Berber, born outside marriage, and villagers had tried to kill her mother for it. She became a singer who held a great store of Kabyle songs, poems and legends. In 1946 her son asked her to write down her life.</p>
 <p>“we did our lessons, we ate, we slept.” (on her school, translated by Dorothy S. Blair)</p>
 <p>What is known of her early years comes largely from her own memoir, written in her sixties. It was not published until after she died.</p>
 <p>Sources: <a href="https://worldhistorycommons.org/imperialism-north-africa-autobiography-fadhma-amrouche">World History Commons</a></p>
-<h3>Kunti</h3>
+<h3><a href="https://protik.info/everyone/kunti">Kunti</a></h3>
 <p>Nadewa, Rewa, Fiji. 10 April 1913.</p>
 <p>She was an Indian woman of a cobbler caste, working under indenture in Fiji. She said that on 10 April 1913 an overseer made advances to her, and that she ran and threw herself into a river. A boy called Jagdeo, in a dinghy nearby, saved her. Newspapers in India printed her account.</p>
 <p>Officials called her statement a fabrication, made up out of revenge. What became of her is not in the source used here.</p>
 <p>Sources: <a href="https://press-files.anu.edu.au/downloads/press/p212781/pdf/11.-Kuntis-Cry.pdf">Kunti’s Cry, Brij V. Lal</a></p>
-<h3>Rai Ahmed Ali</h3>
+<h3><a href="https://protik.info/everyone/ahmedali">Rai Ahmed Ali</a></h3>
 <p>Lahore, Pakistan. Letter from 6 November 1917.</p>
 <p>He was a soldier in the 6th Lancers in the First World War. On 6 November 1917 he wrote to Iqbal Ali, who lived at the Bhati Gate in Lahore, and told him what was on his mind.</p>
 <p>“I would like to marry a beautiful French girl, but am afraid it will shame my family.” (translated, as printed in Dawn)</p>
 <p>Whether there was a particular girl isn’t clear. The address is Iqbal Ali’s, so that Ahmed Ali came from Lahore himself is a guess.</p>
 <p>Sources: <a href="https://www.dawn.com/news/amp/1471445">Dawn</a></p>
-<h3>Jas Bahadur Rai</h3>
+<h3><a href="https://protik.info/everyone/jasbahadur">Jas Bahadur Rai</a></h3>
 <p>Sikkim, India, and Wünsdorf, Germany. Recorded on 6 June 1916.</p>
 <p>He was a Gurkha soldier from Sikkim, and a prisoner of the Germans. At four o’clock on 6 June 1916 he sang into their recording machine in Nepali. Seven months later he died, at twenty-four, and was buried in Germany. The song survives.</p>
 <p>“The Teesta river came flooding over. By what fault [of ours] did it carry [us] away?” (his song, translated from Nepali in South Asia, 2020)</p>
 <p>His record gives his birthplace only as Sikkim, and names no village.</p>
 <p>Sources: <a href="https://informahealthcare.com/doi/abs/10.1080/00856401.2020.1752974">The 2020 study</a>, <a href="https://amitavghosh.com/when-the-war-began-we-heard-of-several-kings/">Amitav Ghosh</a></p>
-<h3>Ada Blackjack</h3>
+<h3><a href="https://protik.info/everyone/ada">Ada Blackjack</a></h3>
 <p>Wrangel Island, in the Arctic. Diary from 1923.</p>
 <p>An Iñupiaq seamstress, she joined four men on an Arctic expedition. Three went for help over the ice and vanished. She nursed the fourth, Lorne Knight, until he died in June, then lived alone with the cat until a ship came in August.</p>
 <p>“If knight happen to die what will I do here in this Island all alone” (her diary, 21 April 1923)</p>
 <p>She is sometimes said to have been alone for two years. It was about two months.</p>
 <p>Sources: <a href="https://collections.dartmouth.edu/teitexts/ada-blackjack/diplomatic/mss8-adablackjack-diary-diplomatic.html">Her diary, Dartmouth</a>, <a href="https://www.nps.gov/articles/000/ada-blackjack-stranded-on-wrangel-island.htm">National Park Service</a></p>
-<h3>Chiri Yukie</h3>
+<h3><a href="https://protik.info/everyone/chiri">Chiri Yukie</a></h3>
 <p>Horobetsu, Hokkaido, Japan. Book finished in 1922, published in 1923.</p>
 <p>Chiri Yukie was Ainu, and lived for a time with her grandmother, who was a bard. She wrote down Ainu songs of the gods and put them into Japanese. In 1922 she went to Tokyo to edit the book. She died of heart disease hours after finishing it.</p>
 <p>“Having been born an Ainu and grown surrounded by the Ainu language, I have written down, with my clumsy pen…” (her preface, translated by Kyoko Selden)</p>
@@ -1896,6 +1900,7 @@ function open(m, stay) {
   if (y > T) setTime(NOW);
   c.replaceChildren();
   const x = el('button', '×', 'x'); x.setAttribute('aria-label', 'Close'); x.onclick = close; c.append(x);
+  if (m.kind !== 'mine') { const s = el('button', null, 'x send'); s.setAttribute('aria-label', 'Share'); s.innerHTML = SEND; s.onclick = () => share(m, s); c.append(s); }
   const row = el('div', null, 'row'), act = (t, f, main) => { const b = el('button', t, main ? 'main' : ''); b.onclick = f; row.append(b); return b; };
   if (m.kind === 'named') {
     c.append(el('h2', m.name), el('p', m.at + '. ' + m.when + '.', 'date'), el('p', m.text));
@@ -1913,6 +1918,7 @@ function open(m, stay) {
     c.append(el('p', 'About ' + about(before) + ' people came first. That is ' + share.toFixed(1) + '% of everyone. ' + (since > 1e6 ? 'About ' + about(since) + ' more have been born since.' : 'Hardly anyone has been born since.')));
     c.append(el('p', 'There were about ' + about(M.population(m.y + .5)) + ' people alive that year, and ' + gap(m.y + .5) + '.'));
     c.append(el('p', 'The ring is right for the year, give or take the uncertainty in the count. The exact spot is arbitrary.', 'small'));
+    { const b = el('button', 'Make a picture to share', 'wide'); b.onclick = () => picture(m); c.append(b); }
     act('Add someone', you, 1); act(mine.length > 1 ? 'See us together' : 'See it from outside', () => {
       picked = null; show(null); if (mine.length < 2) return home();
       const X = mine.map(o => o.pos[0]), Y = mine.map(o => o.pos[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y);
@@ -1933,6 +1939,54 @@ function open(m, stay) {
   c.append(row); show('card');
   if (!stay) flyTo(m.pos, W < 820 ? 40 : 46);
   chime(m.n);
+}
+/* ---------- sharing ---------- */
+const SITE = 'https://protik.info/everyone';
+const SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7L12 3l4.5 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
+async function share(m, b) {
+  const url = SITE + (m.kind === 'named' ? '/' + m.id : '#light-' + m.n), title = m.kind === 'named' ? m.name : 'Number ' + comma(m.n);
+  try { if (navigator.share) { await navigator.share({ title: title + ' | Everyone', url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  let t = 'Link copied'; try { await navigator.clipboard.writeText(url); } catch (e) { t = url; }
+  $('card').querySelectorAll('.said').forEach(e => e.remove()); const p = el('p', t, 'said small'); p.setAttribute('role', 'status'); b.parentNode.querySelector('.date').after(p);
+}
+// A picture of the whole disc with one light marked. It is drawn here and goes nowhere unless the visitor sends it.
+function paint(m) {
+  const c = el('canvas'), g = c.getContext('2d'), X = 540, Y = 505, r = 425; c.width = 1080; c.height = 1350;
+  g.fillStyle = '#150a19'; g.fillRect(0, 0, 1080, 1350);
+  const glow = (r0, r1, stops) => { const f = g.createRadialGradient(X, Y, r0, X, Y, r1); stops.forEach(([k, s]) => f.addColorStop(k, s)); g.fillStyle = f; g.beginPath(); g.arc(X, Y, r1, 0, 7); g.fill(); };
+  glow(r * .97, r * 1.25, [[0, 'rgba(242,128,76,.42)'], [.25, 'rgba(242,128,76,.13)'], [1, 'rgba(242,128,76,0)']]);
+  glow(0, r, [[0, '#32161c'], [.65, '#2f1726'], [.96, '#241a36'], [1, '#6a4034']]);
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 60000; i++) {
+    const n = 1 + Math.floor((i + Math.random()) / 60000 * (REF - 1)), y = M.yearOf(n), p = M.place(n), f = n / REF;
+    g.fillStyle = y + M.lifespan(n, y) > NOW ? 'rgba(255,214,150,.9)' : f < .6 ? 'rgba(190,80,62,.5)' : f < .85 ? 'rgba(168,92,104,.5)' : 'rgba(146,118,156,.5)';
+    g.fillRect(X + p[0] / R * r, Y - p[1] / R * r, 1.7, 1.7);
+  }
+  g.globalCompositeOperation = 'source-over';
+  const x = X + m.pos[0] / R * r, y = Y - m.pos[1] / R * r, f = g.createRadialGradient(x, y, 0, x, y, 30);
+  [[0, '#fffaf0'], [.2, 'rgba(255,240,205,.95)'], [.45, 'rgba(255,196,100,.45)'], [1, 'rgba(255,170,70,0)']].forEach(([k, s]) => f.addColorStop(k, s));
+  g.fillStyle = 'rgba(21,10,25,.55)'; g.beginPath(); g.arc(x, y, 24, 0, 7); g.fill(); g.fillStyle = f; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill();
+  g.strokeStyle = '#ffd48a'; g.lineWidth = 3.5; g.beginPath(); g.arc(x, y, 25, 0, 7); g.stroke();
+  g.textAlign = 'center';
+  const line = (t, font, size, at, ink) => { g.fillStyle = ink; do g.font = font.replace('*', size); while (g.measureText(t).width > 960 && (size -= 2) > 20); g.fillText(t, X, at); };
+  line('About ' + about(m.n - 1) + ' people', '600 *px Alegreya,serif', 76, 1080, '#fbf0e2');
+  line('came before ' + (/^me$/i.test(m.name) ? 'me' : m.name) + '.', '600 *px Alegreya,serif', 76, 1162, '#fbf0e2');
+  line('One light for every person ever born', '500 *px "Alegreya Sans",sans-serif', 34, 1240, '#cdb9c9');
+  line('protik.info/everyone', '500 *px "Alegreya Sans",sans-serif', 34, 1290, '#ffd48a');
+  return c;
+}
+function picture(m) {
+  const c = $('card'), art = paint(m), x = el('button', '×', 'x'), img = el('img'), row = el('div', null, 'row');
+  x.setAttribute('aria-label', 'Close'); x.onclick = close; img.src = art.toDataURL('image/jpeg', .9); img.alt = 'The whole disc with one light marked. About ' + about(m.n - 1) + ' people came before ' + m.name + '.';
+  c.replaceChildren(x, el('h2', 'Your picture'), el('p', 'It was made on this device. Nobody has it unless you send it.', 'small'), img, row);
+  art.toBlob(b => {
+    const file = new File([b], 'everyone.jpg', { type: 'image/jpeg' }), act = (t, f, main) => { const k = el('button', t, main ? 'main' : ''); k.onclick = f; row.append(k); };
+    let can = false; try { can = navigator.canShare && navigator.canShare({ files: [file] }); } catch (e) {}
+    if (can) act('Send it', () => navigator.share({ files: [file], text: SITE }).catch(() => {}), 1);
+    if (self === top) act('Save it', () => { const a = el('a'); a.href = img.src; a.download = 'everyone.jpg'; a.click(); }, !can);
+    act('Back', () => open(m, true));
+  }, 'image/jpeg', .92);
+  show('card');
 }
 function anyone() { open(known(1 + Math.floor(Math.random() * (live ? REF : M.born(T))))); }
 // The list, in order of birth, for the whole world or one part of it.
@@ -2012,6 +2066,8 @@ function walk(i) {
 function explore() {
   mode = 'explore'; step = -1; stop(); setTime(NOW); show(null); $('dock').hidden = $('zoom').hidden = false; marksOn = true; kidsTo = 0; picked = null; $('kids').setAttribute('aria-pressed', false);
 }
+const daily = PEOPLE[Math.floor((load / 6e4 - new Date(load).getTimezoneOffset()) / 1440) * 37 % PEOPLE.length]; // everyone once before anyone twice
+$('daily').lastElementChild.textContent = daily.name; $('daily').onclick = () => { explore(); open(daily); };
 $('begin').onclick = () => { walk(0); $('next').focus({ preventScroll: true }); };
 $('skip').onclick = () => { explore(); home(); };
 $('again').onclick = () => { picked = null; setHash(''); walk(0); $('next').focus({ preventScroll: true }); };
@@ -2037,7 +2093,8 @@ $('g-edge').onclick = () => {
   setTime(NOW); picked = null; chase(W < 820 ? 24 : 30); setHash('');
   const c = $('card'); c.replaceChildren(); const x = el('button', '×', 'x'); x.setAttribute('aria-label', 'Close'); x.onclick = close;
   const n = el('p', '', 'date'); n.id = 'tally'; n.setAttribute('aria-live', 'off');
-  c.append(x, el('h2', 'The edge'), n, el('p', 'New lights appear here at the average pace of births, about ' + RATE.toFixed(1) + ' a second. About ' + NUMBER[Math.round(DEATHS)] + ' people die in the same second.'), el('p', 'It is a rhythm worked out from yearly figures. Nobody is reporting these births live.', 'small')); show('card');
+  const s = el('p', ''); s.id = 'since';
+  c.append(x, el('h2', 'The edge'), n, ...(OVER ? [] : [s]), el('p', 'New lights appear here at the average pace of births, about ' + RATE.toFixed(1) + ' a second. About ' + NUMBER[Math.round(DEATHS)] + ' people die in the same second.'), el('p', 'It is a rhythm worked out from yearly figures. Nobody is reporting these births live.', 'small')); show('card');
 };
 $('abt').onclick = () => { $('again').textContent = mode === 'walk' ? 'Go back to the beginning' : 'Start at the beginning'; show('about'); };
 
@@ -2076,6 +2133,7 @@ function words() {
   const pl = $('play'), on = playing(); if (pl.dataset.on !== '' + on) { pl.dataset.on = on; pl.setAttribute('aria-label', on ? 'Pause' : 'Play time from the beginning'); pl.querySelector('path').setAttribute('d', on ? 'M3 1h4v14H3zM9 1h4v14H9z' : 'M3 1l12 7-12 7z'); }
   const per = 4 ** finest, t = !$('intro').hidden ? '' : finest ? 'One point here stands for about ' + about(per) + ' people' : 'Every point here is one person';
   if (t !== said) $('scale').textContent = said = t;
+  const z = $('since'), k = Math.floor(countNow() - REF); if (z) z.textContent = 'Since you opened this page, about ' + comma(k) + ' people have been born and ' + comma(k * DEATHS / RATE) + ' have died.';
   const y = $('tally'); if (y) y.textContent = comma(countNow()) + ' by this page’s count';
 }
 function size() {
@@ -2108,7 +2166,7 @@ function route() {
 }
 if (!gl) {
   document.body.style.background = 'radial-gradient(circle at 50% 36%,#4a1f26 0,#3a2140 30%,#ffd48a 36%,#150a19 42%)';
-  $('begin').hidden = true; $('skip').textContent = 'Meet the people'; $('skip').onclick = () => { explore(); $('dock').hidden = $('zoom').hidden = true; list(); };
+  $('begin').hidden = $('daily').hidden = true; $('skip').textContent = 'Meet the people'; $('skip').onclick = () => { explore(); $('dock').hidden = $('zoom').hidden = true; list(); };
   $('again').hidden = true; addEventListener('hashchange', route); if (location.hash.length > 1) { $('skip').click(); route(); $('dock').hidden = $('zoom').hidden = true; }
   $('intro').querySelectorAll('p')[1].hidden = true; $('intro').querySelector('p').textContent = 'This page draws one light for every person ever born, but this browser can’t show 3D graphics. You can still read about the people.';
 } else {

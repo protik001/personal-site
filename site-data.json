@@ -629,56 +629,56 @@
   "pages": [
     {
       "path": "/",
-      "lastmod": "2026-12-10",
+      "lastmod": "2026-12-27",
       "changefreq": "monthly",
       "priority": "1.0",
       "title": "Home"
     },
     {
       "path": "/about",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-27",
       "changefreq": "monthly",
       "priority": "0.9",
       "title": "About"
     },
     {
       "path": "/ideas",
-      "lastmod": "2026-12-10",
+      "lastmod": "2026-12-27",
       "changefreq": "weekly",
       "priority": "0.8",
       "title": "Ideas"
     },
     {
       "path": "/media",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-27",
       "changefreq": "monthly",
       "priority": "0.9",
       "title": "Media (Speaking, Research & Press)"
     },
     {
       "path": "/working-with-me",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-27",
       "changefreq": "monthly",
       "priority": "0.7",
       "title": "How I work"
     },
     {
       "path": "/contact",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-27",
       "changefreq": "monthly",
       "priority": "0.6",
       "title": "Contact"
     },
     {
       "path": "/press",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-27",
       "changefreq": "monthly",
       "priority": "0.6",
       "title": "Press Kit"
     },
     {
       "path": "/coaching",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-27",
       "changefreq": "monthly",
       "priority": "0.7",
       "title": "Coaching"

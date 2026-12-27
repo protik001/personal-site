@@ -405,6 +405,7 @@ function open(m, stay) {
   if (y > T) setTime(NOW);
   c.replaceChildren();
   const x = el('button', '×', 'x'); x.setAttribute('aria-label', 'Close'); x.onclick = close; c.append(x);
+  if (m.kind !== 'mine') { const s = el('button', null, 'x send'); s.setAttribute('aria-label', 'Share'); s.innerHTML = SEND; s.onclick = () => share(m, s); c.append(s); }
   const row = el('div', null, 'row'), act = (t, f, main) => { const b = el('button', t, main ? 'main' : ''); b.onclick = f; row.append(b); return b; };
   if (m.kind === 'named') {
     c.append(el('h2', m.name), el('p', m.at + '. ' + m.when + '.', 'date'), el('p', m.text));
@@ -422,6 +423,7 @@ function open(m, stay) {
     c.append(el('p', 'About ' + about(before) + ' people came first. That is ' + share.toFixed(1) + '% of everyone. ' + (since > 1e6 ? 'About ' + about(since) + ' more have been born since.' : 'Hardly anyone has been born since.')));
     c.append(el('p', 'There were about ' + about(M.population(m.y + .5)) + ' people alive that year, and ' + gap(m.y + .5) + '.'));
     c.append(el('p', 'The ring is right for the year, give or take the uncertainty in the count. The exact spot is arbitrary.', 'small'));
+    { const b = el('button', 'Make a picture to share', 'wide'); b.onclick = () => picture(m); c.append(b); }
     act('Add someone', you, 1); act(mine.length > 1 ? 'See us together' : 'See it from outside', () => {
       picked = null; show(null); if (mine.length < 2) return home();
       const X = mine.map(o => o.pos[0]), Y = mine.map(o => o.pos[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y);
@@ -442,6 +444,54 @@ function open(m, stay) {
   c.append(row); show('card');
   if (!stay) flyTo(m.pos, W < 820 ? 40 : 46);
   chime(m.n);
+}
+/* ---------- sharing ---------- */
+const SITE = 'https://protik.info/everyone';
+const SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7L12 3l4.5 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
+async function share(m, b) {
+  const url = SITE + (m.kind === 'named' ? '/' + m.id : '#light-' + m.n), title = m.kind === 'named' ? m.name : 'Number ' + comma(m.n);
+  try { if (navigator.share) { await navigator.share({ title: title + ' | Everyone', url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  let t = 'Link copied'; try { await navigator.clipboard.writeText(url); } catch (e) { t = url; }
+  $('card').querySelectorAll('.said').forEach(e => e.remove()); const p = el('p', t, 'said small'); p.setAttribute('role', 'status'); b.parentNode.querySelector('.date').after(p);
+}
+// A picture of the whole disc with one light marked. It is drawn here and goes nowhere unless the visitor sends it.
+function paint(m) {
+  const c = el('canvas'), g = c.getContext('2d'), X = 540, Y = 505, r = 425; c.width = 1080; c.height = 1350;
+  g.fillStyle = '#150a19'; g.fillRect(0, 0, 1080, 1350);
+  const glow = (r0, r1, stops) => { const f = g.createRadialGradient(X, Y, r0, X, Y, r1); stops.forEach(([k, s]) => f.addColorStop(k, s)); g.fillStyle = f; g.beginPath(); g.arc(X, Y, r1, 0, 7); g.fill(); };
+  glow(r * .97, r * 1.25, [[0, 'rgba(242,128,76,.42)'], [.25, 'rgba(242,128,76,.13)'], [1, 'rgba(242,128,76,0)']]);
+  glow(0, r, [[0, '#32161c'], [.65, '#2f1726'], [.96, '#241a36'], [1, '#6a4034']]);
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 60000; i++) {
+    const n = 1 + Math.floor((i + Math.random()) / 60000 * (REF - 1)), y = M.yearOf(n), p = M.place(n), f = n / REF;
+    g.fillStyle = y + M.lifespan(n, y) > NOW ? 'rgba(255,214,150,.9)' : f < .6 ? 'rgba(190,80,62,.5)' : f < .85 ? 'rgba(168,92,104,.5)' : 'rgba(146,118,156,.5)';
+    g.fillRect(X + p[0] / R * r, Y - p[1] / R * r, 1.7, 1.7);
+  }
+  g.globalCompositeOperation = 'source-over';
+  const x = X + m.pos[0] / R * r, y = Y - m.pos[1] / R * r, f = g.createRadialGradient(x, y, 0, x, y, 30);
+  [[0, '#fffaf0'], [.2, 'rgba(255,240,205,.95)'], [.45, 'rgba(255,196,100,.45)'], [1, 'rgba(255,170,70,0)']].forEach(([k, s]) => f.addColorStop(k, s));
+  g.fillStyle = 'rgba(21,10,25,.55)'; g.beginPath(); g.arc(x, y, 24, 0, 7); g.fill(); g.fillStyle = f; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill();
+  g.strokeStyle = '#ffd48a'; g.lineWidth = 3.5; g.beginPath(); g.arc(x, y, 25, 0, 7); g.stroke();
+  g.textAlign = 'center';
+  const line = (t, font, size, at, ink) => { g.fillStyle = ink; do g.font = font.replace('*', size); while (g.measureText(t).width > 960 && (size -= 2) > 20); g.fillText(t, X, at); };
+  line('About ' + about(m.n - 1) + ' people', '600 *px Alegreya,serif', 76, 1080, '#fbf0e2');
+  line('came before ' + (/^me$/i.test(m.name) ? 'me' : m.name) + '.', '600 *px Alegreya,serif', 76, 1162, '#fbf0e2');
+  line('One light for every person ever born', '500 *px "Alegreya Sans",sans-serif', 34, 1240, '#cdb9c9');
+  line('protik.info/everyone', '500 *px "Alegreya Sans",sans-serif', 34, 1290, '#ffd48a');
+  return c;
+}
+function picture(m) {
+  const c = $('card'), art = paint(m), x = el('button', '×', 'x'), img = el('img'), row = el('div', null, 'row');
+  x.setAttribute('aria-label', 'Close'); x.onclick = close; img.src = art.toDataURL('image/jpeg', .9); img.alt = 'The whole disc with one light marked. About ' + about(m.n - 1) + ' people came before ' + m.name + '.';
+  c.replaceChildren(x, el('h2', 'Your picture'), el('p', 'It was made on this device. Nobody has it unless you send it.', 'small'), img, row);
+  art.toBlob(b => {
+    const file = new File([b], 'everyone.jpg', { type: 'image/jpeg' }), act = (t, f, main) => { const k = el('button', t, main ? 'main' : ''); k.onclick = f; row.append(k); };
+    let can = false; try { can = navigator.canShare && navigator.canShare({ files: [file] }); } catch (e) {}
+    if (can) act('Send it', () => navigator.share({ files: [file], text: SITE }).catch(() => {}), 1);
+    if (self === top) act('Save it', () => { const a = el('a'); a.href = img.src; a.download = 'everyone.jpg'; a.click(); }, !can);
+    act('Back', () => open(m, true));
+  }, 'image/jpeg', .92);
+  show('card');
 }
 function anyone() { open(known(1 + Math.floor(Math.random() * (live ? REF : M.born(T))))); }
 // The list, in order of birth, for the whole world or one part of it.
@@ -521,6 +571,8 @@ function walk(i) {
 function explore() {
   mode = 'explore'; step = -1; stop(); setTime(NOW); show(null); $('dock').hidden = $('zoom').hidden = false; marksOn = true; kidsTo = 0; picked = null; $('kids').setAttribute('aria-pressed', false);
 }
+const daily = PEOPLE[Math.floor((load / 6e4 - new Date(load).getTimezoneOffset()) / 1440) * 37 % PEOPLE.length]; // everyone once before anyone twice
+$('daily').lastElementChild.textContent = daily.name; $('daily').onclick = () => { explore(); open(daily); };
 $('begin').onclick = () => { walk(0); $('next').focus({ preventScroll: true }); };
 $('skip').onclick = () => { explore(); home(); };
 $('again').onclick = () => { picked = null; setHash(''); walk(0); $('next').focus({ preventScroll: true }); };
@@ -546,7 +598,8 @@ $('g-edge').onclick = () => {
   setTime(NOW); picked = null; chase(W < 820 ? 24 : 30); setHash('');
   const c = $('card'); c.replaceChildren(); const x = el('button', '×', 'x'); x.setAttribute('aria-label', 'Close'); x.onclick = close;
   const n = el('p', '', 'date'); n.id = 'tally'; n.setAttribute('aria-live', 'off');
-  c.append(x, el('h2', 'The edge'), n, el('p', 'New lights appear here at the average pace of births, about ' + RATE.toFixed(1) + ' a second. About ' + NUMBER[Math.round(DEATHS)] + ' people die in the same second.'), el('p', 'It is a rhythm worked out from yearly figures. Nobody is reporting these births live.', 'small')); show('card');
+  const s = el('p', ''); s.id = 'since';
+  c.append(x, el('h2', 'The edge'), n, ...(OVER ? [] : [s]), el('p', 'New lights appear here at the average pace of births, about ' + RATE.toFixed(1) + ' a second. About ' + NUMBER[Math.round(DEATHS)] + ' people die in the same second.'), el('p', 'It is a rhythm worked out from yearly figures. Nobody is reporting these births live.', 'small')); show('card');
 };
 $('abt').onclick = () => { $('again').textContent = mode === 'walk' ? 'Go back to the beginning' : 'Start at the beginning'; show('about'); };
 
@@ -585,6 +638,7 @@ function words() {
   const pl = $('play'), on = playing(); if (pl.dataset.on !== '' + on) { pl.dataset.on = on; pl.setAttribute('aria-label', on ? 'Pause' : 'Play time from the beginning'); pl.querySelector('path').setAttribute('d', on ? 'M3 1h4v14H3zM9 1h4v14H9z' : 'M3 1l12 7-12 7z'); }
   const per = 4 ** finest, t = !$('intro').hidden ? '' : finest ? 'One point here stands for about ' + about(per) + ' people' : 'Every point here is one person';
   if (t !== said) $('scale').textContent = said = t;
+  const z = $('since'), k = Math.floor(countNow() - REF); if (z) z.textContent = 'Since you opened this page, about ' + comma(k) + ' people have been born and ' + comma(k * DEATHS / RATE) + ' have died.';
   const y = $('tally'); if (y) y.textContent = comma(countNow()) + ' by this page’s count';
 }
 function size() {
@@ -617,7 +671,7 @@ function route() {
 }
 if (!gl) {
   document.body.style.background = 'radial-gradient(circle at 50% 36%,#4a1f26 0,#3a2140 30%,#ffd48a 36%,#150a19 42%)';
-  $('begin').hidden = true; $('skip').textContent = 'Meet the people'; $('skip').onclick = () => { explore(); $('dock').hidden = $('zoom').hidden = true; list(); };
+  $('begin').hidden = $('daily').hidden = true; $('skip').textContent = 'Meet the people'; $('skip').onclick = () => { explore(); $('dock').hidden = $('zoom').hidden = true; list(); };
   $('again').hidden = true; addEventListener('hashchange', route); if (location.hash.length > 1) { $('skip').click(); route(); $('dock').hidden = $('zoom').hidden = true; }
   $('intro').querySelectorAll('p')[1].hidden = true; $('intro').querySelector('p').textContent = 'This page draws one light for every person ever born, but this browser can’t show 3D graphics. You can still read about the people.';
 } else {

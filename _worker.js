@@ -158,7 +158,7 @@ const CSP = [
 ].join('; ');
 
 // /everyone is a single self-contained file: its fonts are data: URLs and its background worker is
-// built from a blob. Only that page gets the two extra sources.
+// built from a blob. The pages under it share those fonts. Only they get the two extra sources.
 const CSP_EVERYONE = CSP.replace("font-src 'self'", "font-src 'self' data:") + '; worker-src blob:';
 
 const SECURITY_HEADERS = {
@@ -173,7 +173,7 @@ const SECURITY_HEADERS = {
 function withSecurityHeaders(response, pathname = '') {
   const r = new Response(response.body, response);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) r.headers.set(k, v);
-  if (pathname === '/everyone') r.headers.set('Content-Security-Policy', CSP_EVERYONE);
+  if (pathname === '/everyone' || pathname.startsWith('/everyone/')) r.headers.set('Content-Security-Policy', CSP_EVERYONE);
   return r;
 }
 

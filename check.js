@@ -77,6 +77,16 @@ for (const e of data.essays) {
 if (!llms.includes(`${data.essays.length} essays`)) issues.push('llms.txt essay count stale');
 for (const p of data.pages) if (!sm.includes(`<loc>${SITE}${p.path === '/' ? '/' : p.path}</loc>`)) issues.push(`sitemap missing page ${p.path}`);
 
+// 4b. everyone: each person in the picture has a page, a preview picture and a sitemap entry, and no page is left over
+{
+  const people = new Function(fs.readFileSync('templates/everyone/people.js', 'utf8') + 'return PEOPLE')().map(p => p.id);
+  for (const id of people) {
+    for (const f of [`everyone/${id}.html`, `everyone/og/${id}.jpg`]) if (!fs.existsSync(f)) issues.push(`missing ${f} (see templates/everyone/)`);
+    if (!sm.includes(`<loc>${SITE}/everyone/${id}</loc>`)) issues.push(`sitemap missing /everyone/${id}`);
+  }
+  for (const f of fs.readdirSync('everyone')) if (f.endsWith('.html') && !people.includes(f.slice(0, -5))) issues.push(`everyone/${f} is nobody in templates/everyone/people.js`);
+}
+
 // 5. essays: summary block, og image, alternate links
 for (const e of data.essays) {
   const src = fs.readFileSync(`ideas/${e.slug}.html`, 'utf8');
@@ -209,6 +219,7 @@ async function checkWorker() {
   }
   // /everyone carries its fonts and its worker inside itself, so it alone needs two more sources
   const own = String((await get('/everyone')).headers.get('Content-Security-Policy') || '');
+  if (own !== String((await get('/everyone/onfim')).headers.get('Content-Security-Policy') || '')) issues.push('_worker.js: pages under /everyone/ need the /everyone CSP');
   if (!/font-src [^;]*data:/.test(own) || !own.includes('worker-src blob:')) issues.push('_worker.js: /everyone needs font-src data: and worker-src blob:');
   if (/font-src [^;]*data:/.test(csp)) issues.push('_worker.js: the /everyone CSP leaks onto other pages');
   for (const [from, to] of [['http://www.protik.info/blog/?ref=x', `${SITE}/ideas?ref=x`], ['/speaking', `${SITE}/media`], ['/about-me', `${SITE}/about`], ['http://protik.info/about', `${SITE}/about`]]) {
