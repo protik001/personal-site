@@ -17,7 +17,12 @@ const page = (meta, tail) => r('head.html').replace('<!--meta-->\n', () => meta)
   .replace('</head>', () => r('noscript.html') + '</head>').replace('<!--lives-->', () => lives)
   + '<script>\n' + r('model.js') + r('people.js') + r('soft.js') + r('app.js') + '</script>\n' + tail + '</body></html>\n';
 const out = process.argv[2] || __dirname, save = (f, s) => fs.writeFileSync(path.join(out, f), s);
-save('everyone.html', page(r('site-head.html'), ''));
+// What the pages are, in the form search engines read. The maker is a credit line because schema.org has no word for an AI author.
+const ld = o => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c') + '</script>\n';
+const FACTS = { inLanguage: 'en-GB', datePublished: '2026-12-27', isAccessibleForFree: true, creditText: 'Made by Claude, an AI' }, WORK = { '@type': 'CreativeWork', '@id': SITE + '#work', name: 'Everyone', url: SITE };
+const say = r('site-head.html').match(/name="description" content="([^"]*)"/)[1];
+save('everyone.html', page(r('site-head.html') + ld({ ...WORK, description: say, image: 'https://protik.info/images/og/everyone.png', ...FACTS, license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  citation: ['https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/', 'https://m.statisticstimes.com/demographics/world-demographics.php', 'https://ourworldindata.org/child-mortality-in-the-past'], isPartOf: { '@id': 'https://protik.info/#website' } }), '').replace('<title>Everyone</title>', '<title>Everyone: one light for every person ever born</title>'));
 if (!process.argv[2]) save('index.html', page(r('artifact-head.html'), r('hot.html')).replace(' download="everyone.html"', ' target="_blank" rel="noopener"')); // the private viewer blocks downloads
 
 // A page for each person, so that a search or a shared link can lead straight to them. Pictures are made separately, by og.js.
@@ -44,7 +49,8 @@ const person = (p, i) => {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#150a19">
 ${icon}
-<link rel="stylesheet" href="/everyone/page.css">
+${ld({ '@type': 'WebPage', '@id': url, url, name: p.name, description: about, image: `${SITE}/og/${p.id}.jpg`, ...FACTS, isPartOf: WORK, about: { '@type': 'Thing', name: p.name, description: `${p.at}. ${p.when}.` }, citation: p.src.map(s => s[1]),
+    breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Everyone', item: SITE }, { '@type': 'ListItem', position: 2, name: p.name, item: url }] } })}<link rel="stylesheet" href="/everyone/page.css">
 </head>
 <body>
 <a class="sky" href="/everyone#${p.id}" aria-label="See this light among everyone"><i></i></a>

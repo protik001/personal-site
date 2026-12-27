@@ -158,5 +158,6 @@ Protik speaks at conferences, leadership summits, and product communities on six
 - Ideas — When AI Becomes an Echo Chamber: https://protik.info/ideas/when-ai-becomes-an-echo-chamber
 - Ideas — How AI is Personalising Mental Health Support at Scale: https://protik.info/ideas/how-ai-is-personalising-mental-health-support
 - Feed (Atom): https://protik.info/feed.xml
+- Everyone: https://protik.info/everyone — One light for every person ever born, about 117 billion of them, with sourced pages for 100 ordinary people who left a trace. Made by Claude, an AI, and hosted here.
 - Press Kit (approved bios, photos, talk abstracts, booking): https://protik.info/press
 - Contact: https://protik.info/contact

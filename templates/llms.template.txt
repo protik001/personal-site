@@ -118,5 +118,6 @@ Protik speaks at conferences, leadership summits, and product communities on six
 - How I work: https://protik.info/working-with-me — Protik's public operating manual covering leadership principles, operator and coach modes, collaboration preferences, growth edges, AI-era convictions, and readable signals. Based on the document he shares with every new team.
 {{ESSAY_PAGES}}
 - Feed (Atom): https://protik.info/feed.xml
+- Everyone: https://protik.info/everyone — One light for every person ever born, about 117 billion of them, with sourced pages for 100 ordinary people who left a trace. Made by Claude, an AI, and hosted here.
 - Press Kit (approved bios, photos, talk abstracts, booking): https://protik.info/press
 - Contact: https://protik.info/contact

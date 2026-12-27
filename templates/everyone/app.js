@@ -715,9 +715,11 @@ function route() {
 function goSoft(why) {
   if (soft) return;
   const c = el('canvas'); c.id = 'soft'; cv.after(c); soft = Soft(c); tiles.clear(); sparse = Math.max(sparse, 2.3); haze.stale = true;
-  $('why').textContent = why || 'none given'; $('retry').hidden = losses().length < 2; $('soft-note').hidden = $('plain').hidden = false; size();
+  const y = el('span', why || 'none given'), again = el('button', 'Try the graphics card again'); y.id = 'why'; again.id = 'retry'; again.hidden = losses().length < 2;
+  again.onclick = () => { try { localStorage.removeItem('everyone.lost'); } catch (e) {} location.reload(); };
+  $('plain').replaceChildren('Drawn without 3D graphics. ', el('span', 'Why?')); // written here and not in the page, so that nobody reading the page's source is told it when it isn't so
+  $('soft-note').replaceChildren('Your processor is drawing this picture, without the graphics card and with fewer points. If that is a surprise, try quitting the browser completely and opening it again. The reason: ', y, ' ', again); $('soft-note').hidden = $('plain').hidden = false; size();
 }
-$('retry').onclick = () => { try { localStorage.removeItem('everyone.lost'); } catch (e) {} location.reload(); };
 $('plain').onclick = () => { show('about'); $('soft-note').scrollIntoView({ block: 'center' }); };
 if (gl) {
   let lost = 0;

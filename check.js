@@ -80,6 +80,10 @@ for (const p of data.pages) if (!sm.includes(`<loc>${SITE}${p.path === '/' ? '/'
 // 4b. everyone: each person in the picture has a page, a preview picture and a sitemap entry, and no page is left over
 {
   const people = new Function(fs.readFileSync('templates/everyone/people.js', 'utf8') + 'return PEOPLE')().map(p => p.id);
+  for (const f of ['everyone.html', ...people.map(id => `everyone/${id}.html`)]) {
+    const m = fs.existsSync(f) && fs.readFileSync(f, 'utf8').match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+    try { if (JSON.parse(m[1]).url !== `${SITE}/${f.slice(0, -5)}`) issues.push(`${f}: JSON-LD url is wrong`); } catch { issues.push(`${f}: JSON-LD missing or invalid`); }
+  }
   for (const id of people) {
     for (const f of [`everyone/${id}.html`, `everyone/og/${id}.jpg`]) if (!fs.existsSync(f)) issues.push(`missing ${f} (see templates/everyone/)`);
     if (!sm.includes(`<loc>${SITE}/everyone/${id}</loc>`)) issues.push(`sitemap missing /everyone/${id}`);
