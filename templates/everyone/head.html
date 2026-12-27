@@ -36,7 +36,8 @@ h2:focus{outline:none}
 
 #intro{position:fixed;inset:auto 0 0 0;padding:90px 24px max(36px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,var(--bg) 42%)}
 #intro h1{font-size:clamp(52px,13vw,92px);line-height:1;margin:0 0 10px;font-weight:600}
-#intro p{max-width:30em;margin:0 auto 20px;font-size:19px;line-height:1.42}
+#intro p{max-width:30em;margin:0 auto 12px;font-size:19px;line-height:1.42;text-wrap:balance}
+#intro .row{margin-top:20px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 #intro .row{justify-content:center}
 
@@ -56,7 +57,7 @@ blockquote cite{display:block;margin-top:4px;font:500 15px/1.4 "Alegreya Sans",s
 
 #dock{position:fixed;left:0;right:0;bottom:0;padding:34px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 34%);pointer-events:none}
 #dock>*{pointer-events:auto}
-#hint{margin:0 0 8px;font-size:16px;text-align:center}
+#hint{margin:0 auto 10px;font-size:16px;line-height:1.35;text-align:center;text-wrap:balance}
 #when{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 #when b{font:600 25px/1.1 Alegreya,serif;white-space:nowrap}
 #when span{color:var(--soft);font-size:15px;line-height:1.25;text-align:right}
@@ -96,9 +97,12 @@ li button.del{flex:none;width:44px;justify-content:center;font-size:20px;color:v
 @media(orientation:landscape) and (max-height:600px){
  .card,#story{left:12px;right:auto;top:12px;bottom:12px;width:min(400px,48vw);max-height:none}
  #story{top:auto;min-height:0;max-height:calc(100dvh - 24px)}#story p{font-size:17px}
- #intro{inset:0 auto 0 0;width:50vw;padding:20px 12px 20px 28px;text-align:left;background:none;display:flex;flex-direction:column;justify-content:center}
+ #intro{inset:0 auto 0 0;width:50vw;padding:20px 32px 20px 28px;text-align:left;background:none;display:flex;flex-direction:column;justify-content:center}
  #intro h1{font-size:48px}#intro p{margin:0 0 14px;font-size:17px}#intro .row{justify-content:flex-start}
  #dock{padding-top:20px}#zoom{top:64px}#hint{display:none}#you{bottom:auto;max-height:calc(100dvh - 24px)}
+}
+@media(orientation:portrait) and (max-height:640px){
+ #intro{padding:70px 16px 20px}#intro h1{font-size:44px;margin-bottom:6px}#intro p{font-size:17px;line-height:1.36;margin-bottom:8px}#intro .row{margin-top:14px;gap:8px}#intro .row button{padding-inline:11px;font-size:16px}
 }
 @media(max-height:480px){#zoom{display:none}}
 </style>
@@ -113,7 +117,8 @@ li button.del{flex:none;width:44px;justify-content:center;font-size:20px;color:v
 <main>
 <section id="intro">
  <h1>Everyone</h1>
- <p>One light for every person ever born. There have been more than 117 billion, and you can go all the way in to any one of them.</p>
+ <p>One light for every person ever born. There have been more than 117 billion.</p>
+ <p>The first people are at the centre, the newest at the rim. The bright ones are alive today. Up close, each light is one person.</p>
  <div class="row"><button class="main" id="begin">Start at the beginning</button><button id="skip">Look around</button></div>
 </section>
 
@@ -123,7 +128,7 @@ li button.del{flex:none;width:44px;justify-content:center;font-size:20px;color:v
 </section>
 
 <section id="dock" hidden aria-label="Time">
- <p id="hint">Drag to move. Pinch to go closer. Tap a light to open it.</p>
+ <p id="hint">Each ring is someone who left a trace. Tap one to meet them. Drag to move, pinch or scroll to go closer.</p>
  <div id="when"><b></b><span></span></div>
  <div id="time"><button id="play" aria-label="Play time from the beginning"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1l12 7-12 7z"/></svg></button><input id="year" type="range" min="0" max="1000" step="0.5" value="1000" aria-label="Year"><button id="kids" aria-pressed="false" title="Show the lights of people who died as children">Children</button></div>
  <div id="go"><button id="g-people">People</button><button id="g-you">My light</button><button id="g-any">Anyone</button><button id="g-edge">The edge</button></div>

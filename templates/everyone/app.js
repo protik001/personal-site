@@ -619,7 +619,7 @@ if (!gl) {
   document.body.style.background = 'radial-gradient(circle at 50% 36%,#4a1f26 0,#3a2140 30%,#ffd48a 36%,#150a19 42%)';
   $('begin').hidden = true; $('skip').textContent = 'Meet the people'; $('skip').onclick = () => { explore(); $('dock').hidden = $('zoom').hidden = true; list(); };
   $('again').hidden = true; addEventListener('hashchange', route); if (location.hash.length > 1) { $('skip').click(); route(); $('dock').hidden = $('zoom').hidden = true; }
-  $('intro').querySelector('p').textContent = 'This page draws one light for every person ever born, but this browser can’t show 3D graphics. You can still read about the people.';
+  $('intro').querySelectorAll('p')[1].hidden = true; $('intro').querySelector('p').textContent = 'This page draws one light for every person ever born, but this browser can’t show 3D graphics. You can still read about the people.';
 } else {
   cv.addEventListener('webglcontextlost', e => e.preventDefault());
   cv.addEventListener('webglcontextrestored', () => { tiles.clear(); waiting = 0; setup(); });
