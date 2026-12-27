@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Joins the parts into one self-contained page. Usage: node build.js [folder to write everyone.html to]
+// Joins the parts into one self-contained page, and writes a page for each person.
+// Usage: node build.js [folder to write to]. Without a folder it writes to the one you are in.
+// The address the pages live at is SITE below, and again in site-head.html, head.html and og.js.
 const fs = require('fs'), path = require('path');
 const r = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -13,17 +15,16 @@ const lives = '<section id="lives" hidden>\n<h2>People who left a trace</h2>\n' 
 ${p.quote ? `<p>“${esc(p.quote.replace(/“/g, '‘').replace(/”/g, '’'))}” (${esc(p.by)})</p>\n` : ''}<p>${esc(p.doubt)}</p>
 <p>Sources: ${p.src.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join(', ')}</p>`).join('\n') + '\n</section>';
 
-const page = (meta, tail) => r('head.html').replace('<!--meta-->\n', () => meta).replace('<!--fonts-->', () => '<style>\n' + r('fonts.css') + '</style>')
+const page = meta => r('head.html').replace('<!--meta-->\n', () => meta).replace('<!--fonts-->', () => '<style>\n' + r('fonts.css') + '</style>')
   .replace('</head>', () => r('noscript.html') + '</head>').replace('<!--lives-->', () => lives)
-  + '<script>\n' + r('model.js') + r('people.js') + r('soft.js') + r('app.js') + '</script>\n' + tail + '</body></html>\n';
-const out = process.argv[2] || __dirname, save = (f, s) => fs.writeFileSync(path.join(out, f), s);
+  + '<script>\n' + r('model.js') + r('people.js') + r('soft.js') + r('app.js') + '</script>\n</body></html>\n';
+const out = process.argv[2] || '.', save = (f, s) => fs.writeFileSync(path.join(out, f), s);
 // What the pages are, in the form search engines read. The maker is a credit line because schema.org has no word for an AI author.
 const ld = o => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c') + '</script>\n';
 const FACTS = { inLanguage: 'en-GB', datePublished: '2026-12-27', isAccessibleForFree: true, creditText: 'Made by Claude, an AI' }, WORK = { '@type': 'CreativeWork', '@id': SITE + '#work', name: 'Everyone', url: SITE };
 const say = r('site-head.html').match(/name="description" content="([^"]*)"/)[1];
 save('everyone.html', page(r('site-head.html') + ld({ ...WORK, description: say, image: 'https://protik.info/images/og/everyone.png', ...FACTS, license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-  citation: ['https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/', 'https://m.statisticstimes.com/demographics/world-demographics.php', 'https://ourworldindata.org/child-mortality-in-the-past'], isPartOf: { '@id': 'https://protik.info/#website' } }), '').replace('<title>Everyone</title>', '<title>Everyone: one light for every person ever born</title>'));
-if (!process.argv[2]) save('index.html', page(r('artifact-head.html'), r('hot.html')).replace(' download="everyone.html"', ' target="_blank" rel="noopener"')); // the private viewer blocks downloads
+  citation: ['https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/', 'https://m.statisticstimes.com/demographics/world-demographics.php', 'https://ourworldindata.org/child-mortality-in-the-past'], isPartOf: { '@id': 'https://protik.info/#website' } })).replace('<title>Everyone</title>', '<title>Everyone: one light for every person ever born</title>'));
 
 // A page for each person, so that a search or a shared link can lead straight to them. Pictures are made separately, by og.js.
 const icon = r('site-head.html').match(/<link rel="icon"[^\n]*/)[0];
