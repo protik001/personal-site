@@ -84,7 +84,7 @@ for (const e of data.essays) {
 if (!llms.includes(`${data.essays.length} essays`)) issues.push('llms.txt essay count stale');
 for (const p of data.pages) if (!sm.includes(`<loc>${SITE}${p.path === '/' ? '/' : p.path}</loc>`)) issues.push(`sitemap missing page ${p.path}`);
 
-// 4b. everyone: each person in the picture has a page, a preview picture and a sitemap entry, and no page is left over
+// 4b. everyone: each person in the picture has a page and a preview picture, their page is kept out of search, and no page is left over
 {
   const people = new Function(fs.readFileSync('templates/everyone/people.js', 'utf8') + 'return PEOPLE')().map(p => p.id);
   for (const f of ['everyone.html', ...people.map(id => `everyone/${id}.html`)]) {
@@ -93,8 +93,10 @@ for (const p of data.pages) if (!sm.includes(`<loc>${SITE}${p.path === '/' ? '/'
   }
   for (const id of people) {
     for (const f of [`everyone/${id}.html`, `everyone/og/${id}.jpg`]) if (!fs.existsSync(f)) issues.push(`missing ${f} (see templates/everyone/)`);
-    if (!sm.includes(`<loc>${SITE}/everyone/${id}</loc>`)) issues.push(`sitemap missing /everyone/${id}`);
+    if (sm.includes(`<loc>${SITE}/everyone/${id}</loc>`)) issues.push(`sitemap lists /everyone/${id}, which is noindex`);
+    if (fs.existsSync(`everyone/${id}.html`) && !fs.readFileSync(`everyone/${id}.html`, 'utf8').includes('<meta name="robots" content="noindex">')) issues.push(`everyone/${id}.html is not noindex (run templates/everyone/build.js)`);
   }
+  if (fs.readFileSync('everyone.html', 'utf8').includes('noindex')) issues.push('everyone.html is noindex: only the pages under it should be');
   for (const f of fs.readdirSync('everyone')) if (f.endsWith('.html') && !people.includes(f.slice(0, -5))) issues.push(`everyone/${f} is nobody in templates/everyone/people.js`);
 }
 

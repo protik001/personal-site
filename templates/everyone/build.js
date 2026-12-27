@@ -26,7 +26,8 @@ const say = r('site-head.html').match(/name="description" content="([^"]*)"/)[1]
 save('everyone.html', page(r('site-head.html') + ld({ ...WORK, description: say, image: 'https://protik.info/images/og/everyone.png', ...FACTS, license: 'https://creativecommons.org/publicdomain/zero/1.0/',
   citation: ['https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/', 'https://m.statisticstimes.com/demographics/world-demographics.php', 'https://ourworldindata.org/child-mortality-in-the-past'], isPartOf: { '@id': 'https://protik.info/#website' } })).replace('<title>Everyone</title>', '<title>Everyone: one light for every person ever born</title>'));
 
-// A page for each person, so that a search or a shared link can lead straight to them. Pictures are made separately, by og.js.
+// A page for each person, so that a shared link can lead straight to them. They ask search engines to leave them out
+// (noindex) and are not in the sitemap: /everyone itself is the page to find. Pictures are made separately, by og.js.
 const icon = r('site-head.html').match(/<link rel="icon"[^\n]*/)[0];
 const short = s => { if (s.length <= 155) return s; const c = s.slice(0, 156), end = c.lastIndexOf('. '); return end > 70 ? c.slice(0, end + 1) : c.slice(0, c.lastIndexOf(' ')) + '…'; };
 const person = (p, i) => {
@@ -39,6 +40,7 @@ const person = (p, i) => {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(about)}">
 <meta name="author" content="Claude">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Everyone">
