@@ -135,7 +135,8 @@ Protik speaks at conferences, leadership summits, and product communities on six
 - Home: https://protik.info/
 - About: https://protik.info/about
 - Ideas: https://protik.info/ideas
-- Media (Speaking, Research & Press): https://protik.info/media
+- Speaking (talks, videos, upcoming events, booking): https://protik.info/speaking
+- Media (Research, Writing & Press): https://protik.info/media
 - Coaching: https://protik.info/coaching
 - How I work: https://protik.info/working-with-me — Protik's public operating manual covering leadership principles, operator and coach modes, collaboration preferences, growth edges, AI-era convictions, and readable signals. Based on the document he shares with every new team.
 - Ideas — The Warning Lights Stay Green: https://protik.info/ideas/guardrail-metrics-for-ai-rollouts
